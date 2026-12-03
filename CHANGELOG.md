@@ -3,11 +3,15 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [3.2.3] - 2025-08-22
+## [Unreleased]
+
+### Enhancements
+
+- Replaced `bin/check_samplesheet.py` with `nf-schema` validation. Per-row checks (required columns, FASTQ extensions, no-spaces, file existence) are now driven by `assets/schema_input.json`; cross-row checks (referenced controls exist, contiguous replicate ids, duplicate rows, `--use_control` consistency) and the replicate-aware control pairing are handled in Groovy in `subworkflows/local/utils_nfcore_cutandrun_pipeline`. Adds nf-test unit tests for the new function.
 
 ### Fixes
-- Fixed logic error in linear deduplication where the reads with the lowest MAPQ were kept instead.
 
+- Fixed logic error in linear deduplication where the reads with the lowest MAPQ were kept instead of the highest; MAPQ values are now compared as integers [#296](https://github.com/nf-core/cutandrun/pull/296) (fixes [#293](https://github.com/nf-core/cutandrun/issues/293)).
 
 ## [3.2.2] - 2024-02-01
 
