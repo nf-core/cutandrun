@@ -19,7 +19,6 @@ workflow FASTQC_TRIMGALORE {
     if (!skip_fastqc) {
         FASTQC(reads).html.set { fastqc_html }
         fastqc_zip = FASTQC.out.zip
-        ch_versions = ch_versions.mix(FASTQC.out.versions)
     }
 
     trim_html = Channel.empty()
