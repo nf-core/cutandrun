@@ -79,7 +79,7 @@
                     "deeptools": "3.5.1"
                 },
                 "FASTQC": {
-                    "fastqc": "0.12.1"
+                    "fastqc": "0.13.0"
                 },
                 "FIND_UNIQUE_READS": {
                     "python": "3.9.12"
@@ -338,8 +338,11 @@
                 "04_reporting/multiqc/multiqc_data/samtools-idxstats-mapped-reads-plot_Raw_Counts.txt",
                 "04_reporting/multiqc/multiqc_data/samtools-stats-dp.txt",
                 "04_reporting/multiqc/multiqc_data/samtools_alignment_plot.txt",
+                "04_reporting/multiqc/multiqc_data/samtools_insert_size.txt",
                 "04_reporting/multiqc/multiqc_plots",
                 "04_reporting/multiqc/multiqc_plots/pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/consensus_peakcounts_plot-cnt.pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/consensus_peakcounts_plot-pct.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/cutadapt_filtered_reads_plot-cnt.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/cutadapt_filtered_reads_plot-pct.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/cutadapt_trimmed_sequences_plot_3_Counts.pdf",
@@ -349,6 +352,10 @@
                 "04_reporting/multiqc/multiqc_plots/pdf/deeptools_pca_plot.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/picard_deduplication-cnt.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/picard_deduplication-pct.pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/primary_fripscore_plot-cnt.pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/primary_fripscore_plot-pct.pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/primary_peakcounts_plot-cnt.pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/primary_peakcounts_plot-pct.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/samtools-flagstat-pct-table.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/samtools-flagstat-table.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/samtools-idxstats-mapped-reads-plot_Normalised_Counts-cnt.pdf",
@@ -360,7 +367,10 @@
                 "04_reporting/multiqc/multiqc_plots/pdf/samtools-stats-dp.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/samtools_alignment_plot-cnt.pdf",
                 "04_reporting/multiqc/multiqc_plots/pdf/samtools_alignment_plot-pct.pdf",
+                "04_reporting/multiqc/multiqc_plots/pdf/samtools_insert_size.pdf",
                 "04_reporting/multiqc/multiqc_plots/png",
+                "04_reporting/multiqc/multiqc_plots/png/consensus_peakcounts_plot-cnt.png",
+                "04_reporting/multiqc/multiqc_plots/png/consensus_peakcounts_plot-pct.png",
                 "04_reporting/multiqc/multiqc_plots/png/cutadapt_filtered_reads_plot-cnt.png",
                 "04_reporting/multiqc/multiqc_plots/png/cutadapt_filtered_reads_plot-pct.png",
                 "04_reporting/multiqc/multiqc_plots/png/cutadapt_trimmed_sequences_plot_3_Counts.png",
@@ -370,6 +380,10 @@
                 "04_reporting/multiqc/multiqc_plots/png/deeptools_pca_plot.png",
                 "04_reporting/multiqc/multiqc_plots/png/picard_deduplication-cnt.png",
                 "04_reporting/multiqc/multiqc_plots/png/picard_deduplication-pct.png",
+                "04_reporting/multiqc/multiqc_plots/png/primary_fripscore_plot-cnt.png",
+                "04_reporting/multiqc/multiqc_plots/png/primary_fripscore_plot-pct.png",
+                "04_reporting/multiqc/multiqc_plots/png/primary_peakcounts_plot-cnt.png",
+                "04_reporting/multiqc/multiqc_plots/png/primary_peakcounts_plot-pct.png",
                 "04_reporting/multiqc/multiqc_plots/png/samtools-flagstat-pct-table.png",
                 "04_reporting/multiqc/multiqc_plots/png/samtools-flagstat-table.png",
                 "04_reporting/multiqc/multiqc_plots/png/samtools-idxstats-mapped-reads-plot_Normalised_Counts-cnt.png",
@@ -381,7 +395,10 @@
                 "04_reporting/multiqc/multiqc_plots/png/samtools-stats-dp.png",
                 "04_reporting/multiqc/multiqc_plots/png/samtools_alignment_plot-cnt.png",
                 "04_reporting/multiqc/multiqc_plots/png/samtools_alignment_plot-pct.png",
+                "04_reporting/multiqc/multiqc_plots/png/samtools_insert_size.png",
                 "04_reporting/multiqc/multiqc_plots/svg",
+                "04_reporting/multiqc/multiqc_plots/svg/consensus_peakcounts_plot-cnt.svg",
+                "04_reporting/multiqc/multiqc_plots/svg/consensus_peakcounts_plot-pct.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/cutadapt_filtered_reads_plot-cnt.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/cutadapt_filtered_reads_plot-pct.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/cutadapt_trimmed_sequences_plot_3_Counts.svg",
@@ -391,6 +408,10 @@
                 "04_reporting/multiqc/multiqc_plots/svg/deeptools_pca_plot.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/picard_deduplication-cnt.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/picard_deduplication-pct.svg",
+                "04_reporting/multiqc/multiqc_plots/svg/primary_fripscore_plot-cnt.svg",
+                "04_reporting/multiqc/multiqc_plots/svg/primary_fripscore_plot-pct.svg",
+                "04_reporting/multiqc/multiqc_plots/svg/primary_peakcounts_plot-cnt.svg",
+                "04_reporting/multiqc/multiqc_plots/svg/primary_peakcounts_plot-pct.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/samtools-flagstat-pct-table.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/samtools-flagstat-table.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/samtools-idxstats-mapped-reads-plot_Normalised_Counts-cnt.svg",
@@ -402,6 +423,7 @@
                 "04_reporting/multiqc/multiqc_plots/svg/samtools-stats-dp.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/samtools_alignment_plot-cnt.svg",
                 "04_reporting/multiqc/multiqc_plots/svg/samtools_alignment_plot-pct.svg",
+                "04_reporting/multiqc/multiqc_plots/svg/samtools_insert_size.svg",
                 "04_reporting/multiqc/multiqc_report.html",
                 "pipeline_info",
                 "pipeline_info/nf_core_cutandrun_software_mqc_versions.yml"
@@ -495,10 +517,10 @@
                 "samtools-idxstats-mapped-reads-plot_Observed_over_Expected_Counts.txt:md5,c19cc35badede739b4dae61da8ee5b9b"
             ]
         ],
-        "timestamp": "2026-04-30T11:22:16.220241418",
+        "timestamp": "2026-12-04T09:31:07.176802015",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.04.0"
+            "nextflow": "25.10.4"
         }
     }
 }

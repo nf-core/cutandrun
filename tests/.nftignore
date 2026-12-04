@@ -22,6 +22,7 @@
 04_reporting/multiqc/multiqc_data/samtools-idxstats-mapped-reads-plot_Raw_Counts.txt
 04_reporting/multiqc/multiqc_data/samtools-stats-dp.txt
 04_reporting/multiqc/multiqc_data/samtools_alignment_plot.txt
+04_reporting/multiqc/multiqc_data/samtools_insert_size.txt
 04_reporting/multiqc/multiqc_plots/{svg,pdf,png}/*.{svg,pdf,png}
 04_reporting/multiqc/multiqc_report.html
 pipeline_info/*.{html,json,txt,yml}
