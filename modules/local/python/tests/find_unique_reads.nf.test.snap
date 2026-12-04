@@ -1,0 +1,132 @@
+{
+    "keeps the highest MAPQ alignment per duplicate set": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_unique_alignments.txt:md5,d81cf70e5af6e0aeae3f4b09dfaad8a4"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_metrics.txt:md5,e724bc25736a67a169027830669114b5"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_mqc.tsv:md5,d90405324518fecd9e891b8b6bb7a74b"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,45862ba27826e9f4c997b0bf9be0f641"
+                ],
+                "linear_metrics_mqc": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_mqc.tsv:md5,d90405324518fecd9e891b8b6bb7a74b"
+                    ]
+                ],
+                "metrics": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_metrics.txt:md5,e724bc25736a67a169027830669114b5"
+                    ]
+                ],
+                "txt": [
+                    [
+                        {
+                            "id": "test"
+                        },
+                        "test_unique_alignments.txt:md5,d81cf70e5af6e0aeae3f4b09dfaad8a4"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,45862ba27826e9f4c997b0bf9be0f641"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.0"
+        },
+        "timestamp": "2026-12-04T14:37:23.391558"
+    },
+    "handles an empty BED file": {
+        "content": [
+            {
+                "0": [
+                    [
+                        {
+                            "id": "test_empty"
+                        },
+                        "test_empty_unique_alignments.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "1": [
+                    [
+                        {
+                            "id": "test_empty"
+                        },
+                        "test_empty_metrics.txt:md5,fd7fba786ef1b0d9192e998c3b9644d4"
+                    ]
+                ],
+                "2": [
+                    [
+                        {
+                            "id": "test_empty"
+                        },
+                        "test_empty_mqc.tsv:md5,d1d94adbed031e862d7a5d1aad84f060"
+                    ]
+                ],
+                "3": [
+                    "versions.yml:md5,45862ba27826e9f4c997b0bf9be0f641"
+                ],
+                "linear_metrics_mqc": [
+                    [
+                        {
+                            "id": "test_empty"
+                        },
+                        "test_empty_mqc.tsv:md5,d1d94adbed031e862d7a5d1aad84f060"
+                    ]
+                ],
+                "metrics": [
+                    [
+                        {
+                            "id": "test_empty"
+                        },
+                        "test_empty_metrics.txt:md5,fd7fba786ef1b0d9192e998c3b9644d4"
+                    ]
+                ],
+                "txt": [
+                    [
+                        {
+                            "id": "test_empty"
+                        },
+                        "test_empty_unique_alignments.txt:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ]
+                ],
+                "versions": [
+                    "versions.yml:md5,45862ba27826e9f4c997b0bf9be0f641"
+                ]
+            }
+        ],
+        "meta": {
+            "nf-test": "0.9.3",
+            "nextflow": "25.04.0"
+        },
+        "timestamp": "2026-12-04T14:37:28.079919"
+    }
+}
