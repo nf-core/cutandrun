@@ -4,29 +4,24 @@
 #   1. Nordin et al. (2023) Genome Biology, Suppl. File 2 (MOESM2_ESM.xlsx)
 #      sheets hg38, mm10, mm39
 #   2. ENCODE/UCSC hg19 DAC blacklist (wgEncodeDacMapabilityConsensusExcludable.bed.gz)
+#   3. UCSC mm39.chromAlias.txt (maps mm39 RefSeq NT_/NW_ accessions to UCSC/Ensembl names)
 #
 # Usage:
-#   ./derive_blacklists.sh [--check] [--cache-dir DIR]
+#   ./derive_blacklists.sh [--check]
 #
 # Options:
-#   --check          Compare generated files against assets/blacklists/*.bed without overwriting
-#   --cache-dir DIR  Cache downloaded source lists and genome contig metadata in DIR
+#   --check  Compare generated files against assets/blacklists/*.bed without overwriting
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CHECK_ONLY=false
-CACHE_DIR=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --check)
             CHECK_ONLY=true
             shift
-            ;;
-        --cache-dir)
-            CACHE_DIR="$2"
-            shift 2
             ;;
         *)
             echo "Unknown option: $1" >&2
@@ -40,24 +35,11 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 MOESM2_URL="https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-023-03027-3/MediaObjects/13059_2023_3027_MOESM2_ESM.xlsx"
 HG19_DAC_URL="https://hgdownload.soe.ucsc.edu/goldenPath/hg19/encodeDCC/wgEncodeMapability/wgEncodeDacMapabilityConsensusExcludable.bed.gz"
+MM39_ALIAS_URL="https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.chromAlias.txt"
 
-fetch_file() {
-    local url="$1"
-    local filename="$2"
-    local dest="${TMP_DIR}/${filename}"
-    if [[ -n "$CACHE_DIR" && -f "${CACHE_DIR}/${filename}" ]]; then
-        cp "${CACHE_DIR}/${filename}" "$dest"
-        return
-    fi
-    curl -fsSL "$url" -o "$dest"
-    if [[ -n "$CACHE_DIR" ]]; then
-        mkdir -p "$CACHE_DIR"
-        cp "$dest" "${CACHE_DIR}/${filename}"
-    fi
-}
-
-fetch_file "$MOESM2_URL" "13059_2023_3027_MOESM2_ESM.xlsx"
-fetch_file "$HG19_DAC_URL" "wgEncodeDacMapabilityConsensusExcludable.bed.gz"
+curl -fsSL "$MOESM2_URL" -o "${TMP_DIR}/13059_2023_3027_MOESM2_ESM.xlsx"
+curl -fsSL "$HG19_DAC_URL" -o "${TMP_DIR}/wgEncodeDacMapabilityConsensusExcludable.bed.gz"
+curl -fsSL "$MM39_ALIAS_URL" -o "${TMP_DIR}/mm39.chromAlias.txt"
 
 # Extract hg38, mm10, mm39 sheets from MOESM2_ESM.xlsx (stdlib only) and decompress hg19
 python3 - "$TMP_DIR" <<'PYEOF'
@@ -125,7 +107,7 @@ awk -v OFS='\t' '{
 awk -v OFS='\t' '{print $1, $2, $3}' \
     "${TMP_DIR}/raw_hg38.bed" > "${TMP_DIR}/hg38-blacklist.bed"
 
-# 4. GRCh38: hg38 with Ensembl contig names
+# 4. GRCh38: hg38 with Ensembl contig names (matches Homo_sapiens.GRCh38.dna.toplevel.fa)
 awk -v OFS='\t' '{
     sub(/^chr(([0-9]+|Un)_)?/, "", $1)
     sub(/_random$/, "", $1)
@@ -146,20 +128,30 @@ awk -v OFS='\t' '{
 }' "${TMP_DIR}/raw_mm10.bed" > "${TMP_DIR}/GRCm38-blacklist.bed"
 
 # 7. mm39: from Nordin et al. 2023 Suppl. File 2 (sheet mm39), fixing chrM start 1 -> 0
-awk -v OFS='\t' '{
-    if ($1 == "chrM" && $2 == 1) $2 = 0
-    print $1, $2, $3
-}' "${TMP_DIR}/raw_mm39.bed" > "${TMP_DIR}/mm39-blacklist.bed"
-
-# 8. GRCm39: mm39 with Ensembl contig names for primary/MT contigs, fixing MT start 1 -> 0
-awk -v OFS='\t' '{
-    sub(/^chr/, "", $1)
-    if ($1 == "M") {
-        $1 = "MT"
-        if ($2 == 1) $2 = 0
+#    and mapping RefSeq NT_/NW_ accessions to UCSC contig names via mm39.chromAlias.txt
+awk -v OFS='\t' '
+    NR == FNR { if ($5 != "") ucsc[$5] = $1; next }
+    {
+        if ($1 in ucsc) $1 = ucsc[$1]
+        if ($1 == "chrM" && $2 == 1) $2 = 0
+        print $1, $2, $3
     }
-    print $1, $2, $3
-}' "${TMP_DIR}/raw_mm39.bed" > "${TMP_DIR}/GRCm39-blacklist.bed"
+' "${TMP_DIR}/mm39.chromAlias.txt" "${TMP_DIR}/raw_mm39.bed" > "${TMP_DIR}/mm39-blacklist.bed"
+
+# 8. GRCm39: mm39 with Ensembl contig names (matches Mus_musculus.GRCm39.dna.toplevel.fa),
+#    fixing MT start 1 -> 0 and mapping RefSeq NT_/NW_ accessions to Ensembl names
+awk -v OFS='\t' '
+    NR == FNR { if ($5 != "" && $3 != "") ens[$5] = $3; next }
+    {
+        if ($1 in ens) $1 = ens[$1]
+        else sub(/^chr/, "", $1)
+        if ($1 == "M") {
+            $1 = "MT"
+            if ($2 == 1) $2 = 0
+        }
+        print $1, $2, $3
+    }
+' "${TMP_DIR}/mm39.chromAlias.txt" "${TMP_DIR}/raw_mm39.bed" > "${TMP_DIR}/GRCm39-blacklist.bed"
 
 for f in \
     hg19-blacklist.bed \
@@ -180,63 +172,27 @@ do
     fi
 done
 
-# Validate BED3 format, 0-based bounds [0, contig_length), and contig names
-python3 - "$SCRIPT_DIR" "$CACHE_DIR" <<'PYEOF'
-import json
+# Validate BED3 format, 0-based bounds [0, contig_length), and exact FASTA contig names
+python3 - "$SCRIPT_DIR" <<'PYEOF'
 import os
 import sys
 import urllib.request
 
 bed_dir = sys.argv[1]
-cache_dir = sys.argv[2] or None
 
 
-def fetch_text(url: str, cache_name: str) -> str:
-    cache_path = os.path.join(cache_dir, cache_name) if cache_dir else None
-    if cache_path and os.path.exists(cache_path):
-        with open(cache_path, encoding="utf-8") as fh:
-            return fh.read()
+def fetch_sizes(url: str) -> dict[str, int]:
     with urllib.request.urlopen(url, timeout=30) as resp:
         text = resp.read().decode("utf-8")
-    if cache_path:
-        os.makedirs(cache_dir, exist_ok=True)
-        with open(cache_path, "w", encoding="utf-8") as fh:
-            fh.write(text)
-    return text
-
-
-def load_ucsc_sizes(genome: str) -> dict[str, int]:
-    url = f"https://hgdownload.soe.ucsc.edu/goldenPath/{genome}/bigZips/{genome}.chrom.sizes"
     return {
         line.split("\t")[0]: int(line.split("\t")[1])
-        for line in fetch_text(url, f"{genome}.chrom.sizes").splitlines()
+        for line in text.splitlines()
         if line.strip()
     }
 
 
-def load_ensembl_sizes(url: str, cache_name: str) -> dict[str, int]:
-    data = json.loads(fetch_text(url, cache_name))
-    return {r["name"]: int(r["length"]) for r in data["top_level_region"]}
-
-
-def load_mm39_aliases() -> tuple[dict[str, str], dict[str, str]]:
-    url = "https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.chromAlias.txt"
-    ucsc_map: dict[str, str] = {}
-    ens_map: dict[str, str] = {}
-    for line in fetch_text(url, "mm39.chromAlias.txt").splitlines()[1:]:
-        cols = line.split("\t")
-        if len(cols) >= 5 and cols[4]:
-            ucsc_map[cols[4]] = cols[0]
-            if cols[2]:
-                ens_map[cols[4]] = cols[2]
-    return ucsc_map, ens_map
-
-
-def validate_file(
-    bed_path: str, sizes: dict[str, int], aliases: dict[str, str] | None = None
-) -> tuple[int, list[str], int, list[str]]:
+def validate_file(bed_path: str, sizes: dict[str, int]) -> tuple[int, list[str], list[str]]:
     missing: set[str] = set()
-    refseq: set[str] = set()
     errors: list[str] = []
     count = 0
     with open(bed_path, encoding="utf-8") as fh:
@@ -248,62 +204,62 @@ def validate_file(
                 continue
             contig, start_s, end_s = parts
             start, end = int(start_s), int(end_s)
-            resolved = contig
-            if contig not in sizes and aliases and contig in aliases:
-                resolved = aliases[contig]
-                refseq.add(contig)
-            if resolved not in sizes:
+            if contig not in sizes:
                 missing.add(contig)
                 continue
-            contig_len = sizes[resolved]
+            contig_len = sizes[contig]
             if start < 0 or end > contig_len or start >= end:
                 errors.append(f"line {line_num}: {contig}:{start}-{end} outside [0, {contig_len})")
-    return count, sorted(missing), len(refseq), errors
+    return count, sorted(missing), errors
 
 
-hg19_sizes = load_ucsc_sizes("hg19")
-hg38_sizes = load_ucsc_sizes("hg38")
-mm10_sizes = load_ucsc_sizes("mm10")
-mm39_sizes = load_ucsc_sizes("mm39")
-mm39_ucsc_aliases, mm39_ens_aliases = load_mm39_aliases()
-
-grch37_sizes = load_ensembl_sizes(
-    "https://grch37.rest.ensembl.org/info/assembly/homo_sapiens?content-type=application/json",
-    "grch37_assembly.json",
+igen_hg19 = fetch_sizes(
+    "https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/UCSC/hg19/Sequence/WholeGenomeFasta/genome.fa.fai"
 )
-grch38_sizes = load_ensembl_sizes(
-    "https://rest.ensembl.org/info/assembly/homo_sapiens?content-type=application/json",
-    "grch38_assembly.json",
+igen_grch37 = fetch_sizes(
+    "https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/Ensembl/GRCh37/Sequence/WholeGenomeFasta/genome.fa.fai"
 )
-grcm38_sizes = {
-    ("MT" if k == "chrM" else k[3:]): v for k, v in mm10_sizes.items() if k.startswith("chr")
-}
-grcm39_sizes = load_ensembl_sizes(
-    "https://rest.ensembl.org/info/assembly/mus_musculus?content-type=application/json",
-    "grcm39_assembly.json",
+igen_hg38 = fetch_sizes(
+    "https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/UCSC/hg38/Sequence/WholeGenomeFasta/genome.fa.fai"
+)
+igen_grch38_ncbi = fetch_sizes(
+    "https://ngi-igenomes.s3.amazonaws.com/igenomes/Homo_sapiens/NCBI/GRCh38/Sequence/WholeGenomeFasta/genome.fa.fai"
+)
+ens_grch38 = fetch_sizes(
+    "https://ftp.ensembl.org/pub/current_fasta/homo_sapiens/dna_index/Homo_sapiens.GRCh38.dna.toplevel.fa.gz.fai"
+)
+igen_mm10 = fetch_sizes(
+    "https://ngi-igenomes.s3.amazonaws.com/igenomes/Mus_musculus/UCSC/mm10/Sequence/WholeGenomeFasta/genome.fa.fai"
+)
+igen_grcm38 = fetch_sizes(
+    "https://ngi-igenomes.s3.amazonaws.com/igenomes/Mus_musculus/Ensembl/GRCm38/Sequence/WholeGenomeFasta/genome.fa.fai"
+)
+ucsc_mm39 = fetch_sizes(
+    "https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.chrom.sizes"
+)
+ens_grcm39 = fetch_sizes(
+    "https://ftp.ensembl.org/pub/current_fasta/mus_musculus/dna_index/Mus_musculus.GRCm39.dna.toplevel.fa.gz.fai"
 )
 
 targets = [
-    ("hg19-blacklist.bed", hg19_sizes, None),
-    ("GRCh37-blacklist.bed", grch37_sizes, None),
-    ("hg38-blacklist.bed", hg38_sizes, None),
-    ("GRCh38-blacklist.bed", grch38_sizes, None),
-    ("mm10-blacklist.bed", mm10_sizes, None),
-    ("GRCm38-blacklist.bed", grcm38_sizes, None),
-    ("mm39-blacklist.bed", mm39_sizes, mm39_ucsc_aliases),
-    ("GRCm39-blacklist.bed", grcm39_sizes, mm39_ens_aliases),
+    ("hg19-blacklist.bed (iGenomes UCSC hg19)", "hg19-blacklist.bed", igen_hg19),
+    ("GRCh37-blacklist.bed (iGenomes Ensembl GRCh37)", "GRCh37-blacklist.bed", igen_grch37),
+    ("hg38-blacklist.bed (iGenomes UCSC hg38)", "hg38-blacklist.bed", igen_hg38),
+    ("hg38-blacklist.bed (iGenomes NCBI GRCh38)", "hg38-blacklist.bed", igen_grch38_ncbi),
+    ("GRCh38-blacklist.bed (Ensembl GRCh38 toplevel)", "GRCh38-blacklist.bed", ens_grch38),
+    ("mm10-blacklist.bed (iGenomes UCSC mm10)", "mm10-blacklist.bed", igen_mm10),
+    ("GRCm38-blacklist.bed (iGenomes Ensembl GRCm38)", "GRCm38-blacklist.bed", igen_grcm38),
+    ("mm39-blacklist.bed (UCSC mm39)", "mm39-blacklist.bed", ucsc_mm39),
+    ("GRCm39-blacklist.bed (Ensembl GRCm39 toplevel)", "GRCm39-blacklist.bed", ens_grcm39),
 ]
 
 failed = False
-for fname, sizes, aliases in targets:
-    count, missing, refseq_n, errors = validate_file(
-        os.path.join(bed_dir, fname), sizes, aliases
-    )
+for label, fname, sizes in targets:
+    count, missing, errors = validate_file(os.path.join(bed_dir, fname), sizes)
     status = "PASS" if (not missing and not errors) else "FAIL"
     if status == "FAIL":
         failed = True
-    note = f" (RefSeq NT_/NW_ contigs verified via alias: {refseq_n})" if refseq_n else ""
-    print(f"[{status}] {fname}: {count} intervals{note}")
+    print(f"[{status}] {label}: {count}/{count} intervals match" if status == "PASS" else f"[{status}] {label}")
     if missing:
         print(f"  missing contigs: {missing}")
     for err in errors:
