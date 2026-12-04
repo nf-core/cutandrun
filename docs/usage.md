@@ -105,7 +105,7 @@ The easiest way to run the pipeline is by using one of the pre-configured genome
 
 - Target genome BED (will be generated from the GTF if not supplied)
 
-- Target genome Blacklist (blacklist files for major genomes are included in the pipeline)
+- Target genome Blacklist (blacklist files for major genomes are included in `assets/blacklists/` in the pipeline; files not referenced by `conf/igenomes.config`—specifically `GRCh38-blacklist.bed` using Ensembl contig names, `GRCm39-blacklist.bed`, and `mm39-blacklist.bed`—are retained for manual use via `--blacklist`)
 
 - Spike-in genome FASTA
 
