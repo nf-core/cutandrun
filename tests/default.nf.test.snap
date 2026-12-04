@@ -514,14 +514,13 @@
                 "samtools-flagstat-pct-table.txt:md5,c853c02ecb72fbc8a125f9cae9b052a8",
                 "samtools-flagstat-table.txt:md5,c66d965468c7607ef620421620cf968e",
                 "samtools-idxstats-mapped-reads-plot_Normalised_Counts.txt:md5,c19cc35badede739b4dae61da8ee5b9b",
-                "samtools-idxstats-mapped-reads-plot_Observed_over_Expected_Counts.txt:md5,c19cc35badede739b4dae61da8ee5b9b",
-                "samtools_insert_size.txt:md5,5ce9fdf0ad9c8c5a720c734ba23712d7"
+                "samtools-idxstats-mapped-reads-plot_Observed_over_Expected_Counts.txt:md5,c19cc35badede739b4dae61da8ee5b9b"
             ]
         ],
-        "timestamp": "2026-12-03T17:12:22.79990339",
+        "timestamp": "2026-12-04T09:31:07.176802015",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "25.10.4"
         }
     }
 }
