@@ -1,0 +1,50 @@
+nextflow_pipeline {
+
+    name "Test igenomes blacklist and gene_bed loading"
+    script "../main.nf"
+    tag "igenomes"
+    profile ""
+
+    test("loads blacklist and gene_bed from igenomes.config when --genome is set") {
+
+        when {
+            params {
+                input      = "https://raw.githubusercontent.com/nf-core/test-datasets/cutandrun/samplesheet_2_0/unit_tests/sample_dot.csv"
+                genome     = "GRCh38"
+                only_input = true
+                outdir     = "${outputDir}"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def paramsFiles = file("${outputDir}/pipeline_info").listFiles().findAll { it.name.startsWith("params_") && it.name.endsWith(".json") }
+            assert paramsFiles.size() == 1
+            def resolved = new groovy.json.JsonSlurper().parse(paramsFiles[0])
+            assert resolved.blacklist?.endsWith("/assets/blacklists/hg38-blacklist.bed")
+            assert resolved.gene_bed == "s3://ngi-igenomes/igenomes//Homo_sapiens/NCBI/GRCh38/Annotation/Genes/genes.bed"
+        }
+    }
+
+    test("allows CLI --blacklist to override igenomes.config when --genome is set") {
+
+        when {
+            params {
+                input      = "https://raw.githubusercontent.com/nf-core/test-datasets/cutandrun/samplesheet_2_0/unit_tests/sample_dot.csv"
+                genome     = "GRCh38"
+                blacklist  = "${projectDir}/assets/blacklists/GRCh38-blacklist.bed"
+                only_input = true
+                outdir     = "${outputDir}"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def paramsFiles = file("${outputDir}/pipeline_info").listFiles().findAll { it.name.startsWith("params_") && it.name.endsWith(".json") }
+            assert paramsFiles.size() == 1
+            def resolved = new groovy.json.JsonSlurper().parse(paramsFiles[0])
+            assert resolved.blacklist?.endsWith("/assets/blacklists/GRCh38-blacklist.bed")
+            assert resolved.gene_bed == "s3://ngi-igenomes/igenomes//Homo_sapiens/NCBI/GRCh38/Annotation/Genes/genes.bed"
+        }
+    }
+}
