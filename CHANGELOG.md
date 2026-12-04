@@ -7,9 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
-- `blacklist` and `gene_bed` were not loaded from `igenomes.config`
-- fix off-by-one/two errors in blacklists
-- Ensembl blacklist used NCBI contig names
+- [[#288](https://github.com/nf-core/cutandrun/pull/288)] - Fixed `blacklist` and `gene_bed` not being loaded from `igenomes.config` (the `null` defaults in `nextflow.config` previously took precedence over `igenomes.config`). **This changes pipeline results** for runs using `--genome`: reads and peaks in blacklisted regions are now filtered out, and `gene_bed` from iGenomes is enabled by default (both were silently disabled before).
+- [[#288](https://github.com/nf-core/cutandrun/pull/288)] - Standardized all bundled blacklist BED files in `assets/blacklists/` to 3-column, 0-based, end-exclusive coordinates (fixing off-by-one/two coordinate shifts, mitochondrial start/end bounds, and dropping name/score/strand columns in `hg19-blacklist.bed`), converted Ensembl blacklist contig names (`GRCh37`, `GRCh38`, `GRCm38`, `GRCm39`) from UCSC `chr`-prefixed names to Ensembl names, and pointed `GRCh38` in `conf/igenomes.config` to `hg38-blacklist.bed` (NCBI contig naming).
 
 ### Enhancements
 
