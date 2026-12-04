@@ -317,7 +317,6 @@
                 "04_reporting/multiqc/multiqc_data/multiqc_consensus_peakcounts_plot.txt",
                 "04_reporting/multiqc/multiqc_data/multiqc_cutadapt.txt",
                 "04_reporting/multiqc/multiqc_data/multiqc_data.json",
-                "04_reporting/multiqc/multiqc_data/multiqc_fragment_lengths.txt",
                 "04_reporting/multiqc/multiqc_data/multiqc_general_stats.txt",
                 "04_reporting/multiqc/multiqc_data/multiqc_picard_dups.txt",
                 "04_reporting/multiqc/multiqc_data/multiqc_primary_fripscore_plot.txt",
@@ -481,7 +480,6 @@
                 "deeptools_plot_fingerprint_counts.txt:md5,d69e2a473d63fbac6d6e29d4eeeef7ac",
                 "multiqc_citations.txt:md5,4b5abc8e418cb04d88e0d71797bd4e16",
                 "multiqc_consensus_peakcounts_plot.txt:md5,c63f3912385275d5a343193f9ef68d09",
-                "multiqc_fragment_lengths.txt:md5,e54250aa78dcfef6ea1a29b050fc81e2",
                 "multiqc_picard_dups.txt:md5,3e8bcc3e9be7442d640f4ede7e3d7fd3",
                 "multiqc_primary_fripscore_plot.txt:md5,3195a80eeaeabf54dd4ffc885f81e71f",
                 "multiqc_primary_peakcounts_plot.txt:md5,a8f5fe403ccb12dc7e19ec82b1ed35b6",
@@ -497,7 +495,7 @@
                 "samtools-idxstats-mapped-reads-plot_Observed_over_Expected_Counts.txt:md5,c19cc35badede739b4dae61da8ee5b9b"
             ]
         ],
-        "timestamp": "2026-12-04T10:36:18.622923539",
+        "timestamp": "2026-04-30T11:22:16.220241418",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "25.04.0"
