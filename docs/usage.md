@@ -105,13 +105,15 @@ The easiest way to run the pipeline is by using one of the pre-configured genome
 
 - Target genome BED (will be generated from the GTF if not supplied)
 
-- Target genome Blacklist (blacklist files for major genomes are included in `assets/blacklists/` in the pipeline; files not referenced by `conf/igenomes.config`—specifically `GRCh38-blacklist.bed` using Ensembl contig names, `GRCm39-blacklist.bed`, and `mm39-blacklist.bed`—are retained for manual use via `--blacklist`)
+- Target genome blacklist
 
 - Spike-in genome FASTA
 
 - Spike-in genome Bowtie2 Index
 
 If the `genome` parameter is not supplied, the user must provide all the target genome data themselves (except the gene BED file). The default spike-in genome is E. coli (identified by the string "K12-MG1655") given that this is the natural spike-in product of the protein production process. However, it is possible to spike-in different DNA during the experimental protocol and then set the `spikein_genome` to the target organism, i.e. for yeast (S. cerevisiae) set to "R64-1-1", for fruit fly (D. melanogaster) it is "BDGP6".
+
+Blacklist BED files for major genomes are included in `assets/blacklists/` (files not referenced by `conf/igenomes.config`—specifically `GRCh38-blacklist.bed`, `GRCm39-blacklist.bed`, and `mm39-blacklist.bed`—are retained for manual use via `--blacklist`). Note that `GRCh37-blacklist.bed`, `GRCh38-blacklist.bed`, `GRCm38-blacklist.bed`, and `GRCm39-blacklist.bed` use Ensembl contig names and silently filter nothing if paired with a `chr`-named FASTA. To turn the blacklist off when using `--genome`, set `blacklist: null` in a params file.
 
 ### Read Filtering and Duplication
 

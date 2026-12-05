@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
-- [[#288](https://github.com/nf-core/cutandrun/pull/288)] - Fixed `blacklist` and `gene_bed` not being loaded from `igenomes.config` (the `null` defaults in `nextflow.config` previously took precedence over `igenomes.config`). **This changes pipeline results** for runs using `--genome`: reads and peaks in blacklisted regions are now filtered out, and `gene_bed` from iGenomes is enabled by default (both were silently disabled before).
-- [[#288](https://github.com/nf-core/cutandrun/pull/288)] - Standardized all bundled blacklist BED files in `assets/blacklists/` to 3-column, 0-based, end-exclusive coordinates (fixing `+1` coordinate shifts in `GRCh37`, `GRCh38`, `mm10`, and `mm39`, mitochondrial start/end bounds in `hg19`, `GRCh37`, `mm39`, and `GRCm39`, and dropping name/score/strand columns in `hg19-blacklist.bed`), converted Ensembl blacklist contig names (`GRCh37`, `GRCh38`, `GRCm38`, `GRCm39`) from UCSC `chr`-prefixed names to Ensembl names, mapped `mm39`/`GRCm39` RefSeq `NT_*`/`NW_*` scaffold accessions to UCSC/Ensembl contig names via `mm39.chromAlias.txt`, and pointed `GRCh38` in `conf/igenomes.config` to `hg38-blacklist.bed` (NCBI contig naming).
-- [[#288](https://github.com/nf-core/cutandrun/pull/288)] - Added `assets/blacklists/CHM13-blacklist.bed` derived from Nordin et al. (2023) (`T2T` sheet, fixing `chrM` start `1` -> `0`), removed the duplicate `'CHM13'` entry in `conf/igenomes.config`, and wired `'CHM13'` to `CHM13-blacklist.bed`.
+- Removed `gene_bed = null` and `blacklist = null` defaults from `nextflow.config` so `igenomes.config` values load when `--genome` is set, which changes pipeline results by enabling blacklist filtering and iGenomes `gene_bed` by default [#288](https://github.com/nf-core/cutandrun/pull/288)
+- Standardized bundled blacklists in `assets/blacklists/` to 0-based BED3 (fixing `+1` shifts, mitochondrial bounds, `hg19` extra columns, and `mm39`/`GRCm39` `NT_*`/`NW_*` scaffold names) [#288](https://github.com/nf-core/cutandrun/pull/288)
+- Converted `GRCh37`, `GRCh38`, `GRCm38`, and `GRCm39` blacklists to Ensembl contig names (pairing `GRCh38`/`GRCm38`/`GRCm39-blacklist.bed` with a `chr`-named FASTA silently filters nothing) [#288](https://github.com/nf-core/cutandrun/pull/288)
+- Pointed `GRCh38` in `conf/igenomes.config` to `hg38-blacklist.bed` [#288](https://github.com/nf-core/cutandrun/pull/288)
+- Added `assets/blacklists/CHM13-blacklist.bed` from Nordin et al. (2023) [#288](https://github.com/nf-core/cutandrun/pull/288)
 
 ### Enhancements
 
