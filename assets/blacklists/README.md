@@ -12,16 +12,16 @@ The files are derived directly from their original upstream sources:
 
 Relative to the pre-PR #288 repository files (commit `6e1125d4`), `hg38-blacklist.bed`, `GRCm38-blacklist.bed`, and `GRCm39-blacklist.bed` matched the Nordin et al. (2023) `hg38`, `mm10`, and `mm39` sheets respectively (except `GRCm38` and `GRCm39` still used `chr`-prefixed UCSC contig names), and `hg19-blacklist.bed` matched `wgEncodeDacMapabilityConsensusExcludable.bed.gz`, whereas `GRCh38-blacklist.bed`, `mm10-blacklist.bed`, `mm39-blacklist.bed`, and `GRCh37-blacklist.bed` in `6e1125d4` had coordinates shifted by `+1`.
 
-| Target file            | Upstream source              | Transformation                                                                                                               |
-| ---------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `hg19-blacklist.bed`   | ENCODE DAC `hg19`            | Drop columns 4–6 (name, score, strand) and shift start/end by `-1` (brings `chrM` from `1..16571` to `0..16570`)             |
-| `GRCh37-blacklist.bed` | ENCODE DAC `hg19`            | As `hg19`, strip `chr` prefix, rename `M` to `MT`, and clamp `MT` end to `16569` (Ensembl `GRCh37` rCRS `MT` length)         |
-| `hg38-blacklist.bed`   | Nordin et al. (`hg38` sheet) | Kept unchanged (already 0-based, UCSC/NCBI contig names, `chrM` `0..16569`)                                                  |
-| `GRCh38-blacklist.bed` | Nordin et al. (`hg38` sheet) | Convert UCSC contig names to Ensembl (`chr` / `chr*_` / `_random` stripped, `v` -> `.`, `M` -> `MT`)                         |
-| `mm10-blacklist.bed`   | Nordin et al. (`mm10` sheet) | Kept coordinates (`chrM` `0..16299`) and UCSC contig names                                                                   |
-| `GRCm38-blacklist.bed` | Nordin et al. (`mm10` sheet) | Strip `chr` prefix and rename `M` to `MT`                                                                                    |
-| `mm39-blacklist.bed`   | Nordin et al. (`mm39` sheet) | Fix `chrM` start `1` -> `0` (`0..16299`); map RefSeq `NT_*`/`NW_*` accessions to UCSC contig names via `mm39.chromAlias.txt` |
-| `GRCm39-blacklist.bed` | Nordin et al. (`mm39` sheet) | Strip `chr` prefix, rename `M` to `MT`, fix `MT` start `1` -> `0` (`0..16299`); map `NT_*`/`NW_*` to Ensembl GenBank names   |
+| Target file            | Upstream source              | Transformation                                                                                                                |
+| ---------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `hg19-blacklist.bed`   | ENCODE DAC `hg19`            | Drop columns 4–6 (name, score, strand) and fix `chrM` start `1` -> `0` (`0..16571`)                                           |
+| `GRCh37-blacklist.bed` | ENCODE DAC `hg19`            | Strip `chr` prefix, rename `M` to `MT`, fix `MT` start `1` -> `0`, and clamp `MT` end to `16569` (Ensembl `GRCh37` rCRS `MT`) |
+| `hg38-blacklist.bed`   | Nordin et al. (`hg38` sheet) | Kept unchanged (already 0-based, UCSC/NCBI contig names, `chrM` `0..16569`)                                                   |
+| `GRCh38-blacklist.bed` | Nordin et al. (`hg38` sheet) | Convert UCSC contig names to Ensembl (`chr` / `chr*_` / `_random` stripped, `v` -> `.`, `M` -> `MT`)                          |
+| `mm10-blacklist.bed`   | Nordin et al. (`mm10` sheet) | Kept coordinates (`chrM` `0..16299`) and UCSC contig names                                                                    |
+| `GRCm38-blacklist.bed` | Nordin et al. (`mm10` sheet) | Strip `chr` prefix and rename `M` to `MT`                                                                                     |
+| `mm39-blacklist.bed`   | Nordin et al. (`mm39` sheet) | Fix `chrM` start `1` -> `0` (`0..16299`); map RefSeq `NT_*`/`NW_*` accessions to UCSC contig names via `mm39.chromAlias.txt`  |
+| `GRCm39-blacklist.bed` | Nordin et al. (`mm39` sheet) | Strip `chr` prefix, rename `M` to `MT`, fix `MT` start `1` -> `0` (`0..16299`); map `NT_*`/`NW_*` to Ensembl GenBank names    |
 
 ## Reproduction and validation
 

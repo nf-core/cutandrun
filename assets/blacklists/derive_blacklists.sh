@@ -89,17 +89,24 @@ with gzip.open(hg19_gz, "rt", encoding="utf-8") as src, open(
     dst.write(src.read())
 PYEOF
 
-# 1. hg19: drop cols 4-6 (name, score, strand) and subtract 1 from start/end
-awk -v OFS='\t' '{print $1, $2-1, $3-1}' \
-    "${TMP_DIR}/raw_hg19.bed" > "${TMP_DIR}/hg19-blacklist.bed"
+# 1. hg19: drop cols 4-6 (name, score, strand) and fix chrM start 1 -> 0 (0..16571)
+awk -v OFS='\t' '{
+    s = $2
+    e = $3
+    if ($1 == "chrM" && s == 1) s = 0
+    print $1, s, e
+}' "${TMP_DIR}/raw_hg19.bed" > "${TMP_DIR}/hg19-blacklist.bed"
 
-# 2. GRCh37: as hg19, with Ensembl contig names and MT end clamped to 16569 (rCRS length)
+# 2. GRCh37: as hg19, with Ensembl contig names and MT clamped to 0..16569 (rCRS length)
 awk -v OFS='\t' '{
     sub(/^chr/, "", $1)
     if ($1 == "M") $1 = "MT"
-    s = $2 - 1
-    e = $3 - 1
-    if ($1 == "MT" && e > 16569) e = 16569
+    s = $2
+    e = $3
+    if ($1 == "MT") {
+        if (s == 1) s = 0
+        if (e > 16569) e = 16569
+    }
     print $1, s, e
 }' "${TMP_DIR}/raw_hg19.bed" > "${TMP_DIR}/GRCh37-blacklist.bed"
 
