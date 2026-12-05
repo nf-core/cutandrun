@@ -103,6 +103,7 @@ extra_fn_clean_trim:
   - ".target.filtered"
   - "_val_1"
   - "_val_2"
+  - "_raw"
 
 # meta.id is <group>_R<n> and never ends in _1 or _2
 table_sample_merge:

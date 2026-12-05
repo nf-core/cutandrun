@@ -80,6 +80,8 @@ If multiple libraries/runs have been provided for the same sample in the input s
 
 > **NB:** The FastQC plots in this directory are generated relative to the raw, input reads. They may contain adapter sequence and regions of low quality. To see how your reads look after adapter and quality trimming please refer to the FastQC reports in the `01_prealign/trimgalore/fastqc/` directory.
 
+> **NB:** With trimming on, Trim Galore! writes these reports (`--fastqc_raw`); a separate FastQC process writes them only with `--skip_trimming`. Inside the reports written by Trim Galore!, the names keep its `_raw` suffix (`*_raw_fastqc/`, `*_raw.fastq.gz`).
+
 </details>
 
 [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) gives general quality metrics about your sequenced reads. It provides information about the quality score distribution across your reads, per base sequence content (%A/T/G/C), adapter contamination and overrepresented sequences. For further reading and documentation see the [FastQC help pages](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/).
@@ -174,6 +176,8 @@ The second two reports must be analysed together both before and after trimming 
 > **NB:** The pipeline gives Trim Galore! 12 CPUs, which it runs as `--cores 8`.
 
 > **NB:** A custom `ext.args` for `TRIMGALORE` replaces the pipeline's arguments, including the clip options, `--nextseq` and the FastQC options.
+
+> **NB:** `--skip_fastqc` skips the FastQC reports both before and after trimming.
 
 ## 3. <a name='Alignment'></a>Alignment
 
