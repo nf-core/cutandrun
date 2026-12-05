@@ -158,6 +158,7 @@ awk -F'\t' -v OFS='\t' '
     }
 ' "${TMP_DIR}/mm39.chromAlias.txt" "${TMP_DIR}/raw_mm39.bed" > "${TMP_DIR}/GRCm39-blacklist.bed"
 
+check_failed=0
 for f in \
     hg19-blacklist.bed \
     GRCh37-blacklist.bed \
@@ -169,8 +170,12 @@ for f in \
     GRCm39-blacklist.bed
 do
     if $CHECK_ONLY; then
-        diff -u "${SCRIPT_DIR}/${f}" "${TMP_DIR}/${f}"
-        echo "OK: ${f} matches derived output"
+        if diff -u "${SCRIPT_DIR}/${f}" "${TMP_DIR}/${f}"; then
+            echo "OK: ${f} matches derived output"
+        else
+            echo "FAIL: ${f} differs from derived output" >&2
+            check_failed=1
+        fi
     else
         cp "${TMP_DIR}/${f}" "${SCRIPT_DIR}/${f}"
         echo "Wrote: ${SCRIPT_DIR}/${f}"
@@ -178,7 +183,8 @@ do
 done
 
 # Validate BED3 format, 0-based bounds [0, contig_length), and exact FASTA contig names
-python3 - "$SCRIPT_DIR" <<'PYEOF'
+validation_failed=0
+python3 - "$SCRIPT_DIR" <<'PYEOF' || validation_failed=1
 import os
 import sys
 import urllib.request
@@ -208,13 +214,24 @@ def validate_file(bed_path: str, sizes: dict[str, int]) -> tuple[int, list[str],
                 errors.append(f"line {line_num}: expected 3 columns, got {len(parts)}")
                 continue
             contig, start_s, end_s = parts
-            start, end = int(start_s), int(end_s)
+            if not contig or contig != contig.strip():
+                errors.append(f"line {line_num}: invalid contig name {contig!r}")
+                continue
+            try:
+                if start_s != start_s.strip() or end_s != end_s.strip():
+                    raise ValueError("unexpected whitespace")
+                start, end = int(start_s), int(end_s)
+            except ValueError:
+                errors.append(f"line {line_num}: non-integer coordinates ({start_s!r}, {end_s!r})")
+                continue
             if contig not in sizes:
                 missing.add(contig)
                 continue
             contig_len = sizes[contig]
             if start < 0 or end > contig_len or start >= end:
                 errors.append(f"line {line_num}: {contig}:{start}-{end} outside [0, {contig_len})")
+    if count == 0:
+        errors.append("file is empty")
     return count, sorted(missing), errors
 
 
@@ -272,3 +289,7 @@ for label, fname, sizes in targets:
 
 sys.exit(1 if failed else 0)
 PYEOF
+
+if [[ $check_failed -ne 0 || $validation_failed -ne 0 ]]; then
+    exit 1
+fi
