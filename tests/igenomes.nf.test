@@ -47,4 +47,25 @@ nextflow_pipeline {
             assert resolved.gene_bed == "s3://ngi-igenomes/igenomes//Homo_sapiens/NCBI/GRCh38/Annotation/Genes/genes.bed"
         }
     }
+
+    test("loads blacklist from igenomes.config when --genome CHM13 is set") {
+
+        when {
+            params {
+                input      = "https://raw.githubusercontent.com/nf-core/test-datasets/cutandrun/samplesheet_2_0/unit_tests/sample_dot.csv"
+                genome     = "CHM13"
+                only_input = true
+                outdir     = "${outputDir}"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def paramsFiles = file("${outputDir}/pipeline_info").listFiles().findAll { it.name.startsWith("params_") && it.name.endsWith(".json") }
+            assert paramsFiles.size() == 1
+            def resolved = new groovy.json.JsonSlurper().parse(paramsFiles[0])
+            assert resolved.blacklist?.endsWith("/assets/blacklists/CHM13-blacklist.bed")
+            assert resolved.gene_bed == null
+        }
+    }
 }
