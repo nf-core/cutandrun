@@ -136,8 +136,8 @@ awk -v OFS='\t' '{
 
 # 7. mm39: from Nordin et al. 2023 Suppl. File 2 (sheet mm39), fixing chrM start 1 -> 0
 #    and mapping RefSeq NT_/NW_ accessions to UCSC contig names via mm39.chromAlias.txt
-awk -v OFS='\t' '
-    NR == FNR { if ($5 != "") ucsc[$5] = $1; next }
+awk -F'\t' -v OFS='\t' '
+    NR == FNR { if (/^#/) next; if ($5 != "") ucsc[$5] = $1; next }
     {
         if ($1 in ucsc) $1 = ucsc[$1]
         if ($1 == "chrM" && $2 == 1) $2 = 0
@@ -147,15 +147,13 @@ awk -v OFS='\t' '
 
 # 8. GRCm39: mm39 with Ensembl contig names (matches Mus_musculus.GRCm39.dna.toplevel.fa),
 #    fixing MT start 1 -> 0 and mapping RefSeq NT_/NW_ accessions to Ensembl names
-awk -v OFS='\t' '
-    NR == FNR { if ($5 != "" && $3 != "") ens[$5] = $3; next }
+awk -F'\t' -v OFS='\t' '
+    NR == FNR { if (/^#/) next; if ($5 != "" && $3 != "") ens[$5] = $3; next }
     {
         if ($1 in ens) $1 = ens[$1]
         else sub(/^chr/, "", $1)
-        if ($1 == "M") {
-            $1 = "MT"
-            if ($2 == 1) $2 = 0
-        }
+        if ($1 == "M") $1 = "MT"
+        if ($1 == "MT" && $2 == 1) $2 = 0
         print $1, $2, $3
     }
 ' "${TMP_DIR}/mm39.chromAlias.txt" "${TMP_DIR}/raw_mm39.bed" > "${TMP_DIR}/GRCm39-blacklist.bed"
