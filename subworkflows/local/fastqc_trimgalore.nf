@@ -16,7 +16,7 @@ workflow FASTQC_TRIMGALORE {
 
     fastqc_html = Channel.empty()
     fastqc_zip = Channel.empty()
-    if (!skip_fastqc) {
+    if (!skip_fastqc && skip_trimming) {
         FASTQC(reads).html.set { fastqc_html }
         fastqc_zip = FASTQC.out.zip
         ch_versions = ch_versions.mix(FASTQC.out.versions)
@@ -32,10 +32,19 @@ workflow FASTQC_TRIMGALORE {
             reads
         )
         ch_output_reads = TRIMGALORE.out.reads
-        trim_html = TRIMGALORE.out.html
-        trim_zip = TRIMGALORE.out.zip
         trim_log = TRIMGALORE.out.log
         trim_json = TRIMGALORE.out.json
+        // Trim Galore names its pre-trim reports *_raw_fastqc.*
+        fastqc_html = TRIMGALORE.out.html
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> f.name.endsWith('_raw_fastqc.html') }] }
+            .filter { _meta, files -> !files.isEmpty() }
+        fastqc_zip = TRIMGALORE.out.zip
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> f.name.endsWith('_raw_fastqc.zip') }] }
+            .filter { _meta, files -> !files.isEmpty() }
+        trim_html = TRIMGALORE.out.html
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> !f.name.endsWith('_raw_fastqc.html') }] }
+        trim_zip = TRIMGALORE.out.zip
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> !f.name.endsWith('_raw_fastqc.zip') }] }
     }
 
     emit:
