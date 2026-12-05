@@ -22,7 +22,7 @@ disable_version_detection: true
 run_modules:
   - custom_content
   - fastqc
-  - cutadapt
+  - trim_galore
   - bowtie2
   - samtools
   - preseq
@@ -38,7 +38,7 @@ module_order:
         - "*_fastqc.zip"
       path_filters_exclude:
         - "*_val_?_fastqc.zip"
-  - cutadapt
+  - trim_galore
   - fastqc:
       name: "FastQC (trimmed)"
       anchor: "fastqc_trimmed"
@@ -113,6 +113,10 @@ table_sample_merge:
     - type: regex
       pattern: "_2$"
 
+# Group the reads through table_sample_merge, as FastQC does
+trim_galore_config:
+  auto_group_pairs: false
+
 section_comments:
   fastqc_raw_fastqc_raw_per_base_sequence_content: >
     Discordant sequence content at the beginning of the reads are common phenomenon for CUT&TAG/RUN reads. Failing to pass the Per-base sequence content does not mean your data failed.
@@ -121,9 +125,6 @@ section_comments:
 
 # Customise the module search patterns to speed up execution time
 sp:
-  cutadapt:
-    fn: "*trimming_report.txt"
-
   samtools/stats:
     fn: "*.stats"
   samtools/flagstat:

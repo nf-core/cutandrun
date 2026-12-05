@@ -25,6 +25,7 @@ workflow FASTQC_TRIMGALORE {
     trim_html = Channel.empty()
     trim_zip = Channel.empty()
     trim_log = Channel.empty()
+    trim_json = Channel.empty()
     ch_output_reads = reads
     if (!skip_trimming) {
         TRIMGALORE(
@@ -34,6 +35,7 @@ workflow FASTQC_TRIMGALORE {
         trim_html = TRIMGALORE.out.html
         trim_zip = TRIMGALORE.out.zip
         trim_log = TRIMGALORE.out.log
+        trim_json = TRIMGALORE.out.json
     }
 
     emit:
@@ -44,4 +46,5 @@ workflow FASTQC_TRIMGALORE {
     trim_html   // channel: [ val(meta), [ html ] ]
     trim_zip    // channel: [ val(meta), [ zip ] ]
     trim_log    // channel: [ val(meta), [ txt ] ]
+    trim_json   // channel: [ val(meta), [ json ] ]
 }
