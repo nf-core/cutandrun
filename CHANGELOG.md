@@ -12,11 +12,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Enhancements
 
 - Replaced `bin/check_samplesheet.py` with `nf-schema` validation. Per-row checks (required columns, FASTQ extensions, no-spaces, file existence) are now driven by `assets/schema_input.json`; cross-row checks (referenced controls exist, contiguous replicate ids, duplicate rows, `--use_control` consistency) and the replicate-aware control pairing are handled in Groovy in `subworkflows/local/utils_nfcore_cutandrun_pipeline`. Adds nf-test unit tests for the new function.
+- Updated Trim Galore to 2.7.0 using the nf-core module, which also detects and trims poly-G tails [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
 
 ### Fixes
 
 - Fixed output documentation where sections 5 and 6 of output docs were hidden [#232](https://github.com/nf-core/cutandrun/pull/232)
 - Fixed the MultiQC report missing its Bowtie2 target and spike-in sections [#327](https://github.com/nf-core/cutandrun/pull/327)
+
+### Software dependencies
+
+Note, since the pipeline is now using Nextflow DSL2, each process will be run with its own [Biocontainer](https://biocontainers.pro/#/registry). This means that on occasion it is entirely possible for the pipeline to be using different versions of the same tool. However, the overall software dependency changes compared to the last release have been listed below for reference.
+
+| Dependency    | Old version | New version |
+| ------------- | ----------- | ----------- |
+| `cutadapt`    | 2.10        |             |
+| `trim-galore` | 0.6.6       | 2.7.0       |
+
+> **NB:** Dependency has been **updated** if both old and new version information is present.
+> **NB:** Dependency has been **added** if just the new version information is present.
+> **NB:** Dependency has been **removed** if version information isn't present.
 
 ## [3.2.2] - 2024-02-01
 

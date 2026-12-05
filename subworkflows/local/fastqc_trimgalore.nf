@@ -3,7 +3,7 @@
  */
 
 include { FASTQC     } from '../../modules/nf-core/fastqc'
-include { TRIMGALORE } from '../../modules/local/for_patch/trimgalore'
+include { TRIMGALORE } from '../../modules/nf-core/trimgalore'
 
 workflow FASTQC_TRIMGALORE {
     take:
@@ -34,7 +34,6 @@ workflow FASTQC_TRIMGALORE {
         trim_html = TRIMGALORE.out.html
         trim_zip = TRIMGALORE.out.zip
         trim_log = TRIMGALORE.out.log
-        ch_versions = ch_versions.mix(TRIMGALORE.out.versions)
     }
 
     emit:
