@@ -5,11 +5,15 @@ nextflow_pipeline {
     tag "igenomes"
     profile ""
 
+    def testdataBase = { root ->
+        new groovy.util.ConfigSlurper().parse(new File("${root}/tests/nextflow.config").toURI().toURL()).params.pipelines_testdata_base_path
+    }
+
     test("loads blacklist and gene_bed from igenomes.config when --genome is set") {
 
         when {
             params {
-                input      = "https://raw.githubusercontent.com/nf-core/test-datasets/cutandrun/samplesheet_2_0/unit_tests/sample_dot.csv"
+                input      = "${testdataBase(projectDir)}/samplesheet_2_0/unit_tests/sample_dot.csv"
                 genome     = "GRCh38"
                 only_input = true
                 outdir     = "${outputDir}"
@@ -30,7 +34,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input      = "https://raw.githubusercontent.com/nf-core/test-datasets/cutandrun/samplesheet_2_0/unit_tests/sample_dot.csv"
+                input      = "${testdataBase(projectDir)}/samplesheet_2_0/unit_tests/sample_dot.csv"
                 genome     = "GRCh38"
                 blacklist  = "${projectDir}/assets/blacklists/GRCh38-blacklist.bed"
                 only_input = true
@@ -52,7 +56,7 @@ nextflow_pipeline {
 
         when {
             params {
-                input      = "https://raw.githubusercontent.com/nf-core/test-datasets/cutandrun/samplesheet_2_0/unit_tests/sample_dot.csv"
+                input      = "${testdataBase(projectDir)}/samplesheet_2_0/unit_tests/sample_dot.csv"
                 genome     = "CHM13"
                 only_input = true
                 outdir     = "${outputDir}"
