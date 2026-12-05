@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixes
 
 - Fixed output documentation where sections 5 and 6 of output docs were hidden [#232](https://github.com/nf-core/cutandrun/pull/232)
+- Fixed the empty FastQC sections and the missing read 2 rows in the MultiQC report [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
 
 ### Software dependencies
 
