@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Major Changes
 
-- Spike-in reads are now aligned with the same Bowtie2 pairing flags as target reads, which changes spike-in scale factors; set `--spikein_no_overlap` to restore the previous behaviour [#323](https://github.com/nf-core/cutandrun/issues/323)
+- Spike-in reads are now aligned with the same Bowtie2 pairing flags as target reads, which changes spike-in scale factors; set `--spikein_no_overlap` to restore the previous behaviour [#324](https://github.com/nf-core/cutandrun/pull/324)
 
 ### Enhancements
 
