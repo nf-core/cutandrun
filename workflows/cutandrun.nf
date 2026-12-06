@@ -96,6 +96,7 @@ workflow CUTANDRUN {
 
     ch_input
         .map { meta, fastq ->
+            // MultiQC's table_sample_merge needs ids that never end in _1 or _2
             meta.id = meta.id.split("_")[0..-2].join("_")
             [meta, fastq]
         }

@@ -105,7 +105,6 @@ extra_fn_clean_trim:
   - "_val_2"
   - "_raw"
 
-# meta.id is <group>_R<n> and never ends in _1 or _2
 table_sample_merge:
   "Read 1":
     - type: regex

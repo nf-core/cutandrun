@@ -171,7 +171,7 @@ The second two reports must be analysed together both before and after trimming 
 
 </details>
 
-[Trim Galore!](https://github.com/FelixKrueger/TrimGalore) performs quality and adapter trimming on FastQ files and runs FastQC on the trimmed reads. By default, Trim Galore! will automatically detect and trim the appropriate adapter sequence. Trim Galore! 2.x is a rewrite in Rust with FastQC built in and no Cutadapt, and it also detects and trims poly-G tails.
+[Trim Galore!](https://github.com/FelixKrueger/TrimGalore) performs quality and adapter trimming on FastQ files and runs FastQC on the reads before and after trimming. By default, Trim Galore! will automatically detect and trim the appropriate adapter sequence. Trim Galore! 2.x is a rewrite in Rust with FastQC built in and no Cutadapt, and it also detects and trims poly-G tails.
 
 > **NB:** The pipeline gives Trim Galore! 12 CPUs, which it runs as `--cores 8`.
 
