@@ -8,15 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Enhancements
 
 - Replaced `bin/check_samplesheet.py` with `nf-schema` validation. Per-row checks (required columns, FASTQ extensions, no-spaces, file existence) are now driven by `assets/schema_input.json`; cross-row checks (referenced controls exist, contiguous replicate ids, duplicate rows, `--use_control` consistency) and the replicate-aware control pairing are handled in Groovy in `subworkflows/local/utils_nfcore_cutandrun_pipeline`. Adds nf-test unit tests for the new function.
-- Updated Trim Galore to 2.7.0 using the nf-core module, which also detects and trims poly-G tails [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
-- Updated MultiQC to 1.35, whose new Trim Galore section reads the now-published JSON reports and replaces the Cutadapt section [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
-- Trim Galore now writes the raw FastQC reports itself, so the separate FastQC process runs only with `--skip_trimming` [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
+- Updated Trim Galore to 2.7.0 using the nf-core module, which also detects and trims poly-G tails [#325](https://github.com/nf-core/cutandrun/pull/325)
+- Updated MultiQC to 1.35, whose new Trim Galore section reads the now-published JSON reports and replaces the Cutadapt section [#325](https://github.com/nf-core/cutandrun/pull/325)
+- Trim Galore now writes the raw FastQC reports itself, so the separate FastQC process runs only with `--skip_trimming` [#325](https://github.com/nf-core/cutandrun/pull/325)
 
 ### Fixes
 
 - Fixed output documentation where sections 5 and 6 of output docs were hidden [#232](https://github.com/nf-core/cutandrun/pull/232)
-- Fixed the empty FastQC sections and the missing read 2 rows in the MultiQC report [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
-- `--skip_fastqc` now also skips the FastQC reports on trimmed reads [#NNN](https://github.com/nf-core/cutandrun/pull/NNN)
+- Fixed the empty FastQC sections and the missing read 2 rows in the MultiQC report [#325](https://github.com/nf-core/cutandrun/pull/325)
+- `--skip_fastqc` now also skips the FastQC reports on trimmed reads [#325](https://github.com/nf-core/cutandrun/pull/325)
 
 ### Software dependencies
 
