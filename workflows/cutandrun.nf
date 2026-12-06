@@ -838,13 +838,19 @@ workflow CUTANDRUN {
         ch_multiqc_files = ch_multiqc_files.mix(ch_collated_versions)
         ch_multiqc_files = ch_multiqc_files.mix(ch_methods_description.collectFile(name: 'methods_description_mqc.yaml', sort: false))
 
+        def multiqc_configs = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
+        if (params.multiqc_config) {
+            multiqc_configs << file(params.multiqc_config, checkIfExists: true)
+        }
+        def multiqc_logo_file = params.multiqc_logo ? file(params.multiqc_logo, checkIfExists: true) : []
+
         MULTIQC(
             ch_multiqc_files.collect().map { files ->
                 [
                     [id: 'cutandrun'],
                     files,
-                    [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)] + (params.multiqc_config ? [file(params.multiqc_config, checkIfExists: true)] : []),
-                    params.multiqc_logo ? file(params.multiqc_logo, checkIfExists: true) : [],
+                    multiqc_configs,
+                    multiqc_logo_file,
                     [],
                     [],
                 ]
