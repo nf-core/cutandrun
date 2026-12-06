@@ -16,15 +16,16 @@ nextflow_pipeline {
         }
 
         then {
+            assert workflow.success
             def prealign = new File("${params.outdir}/01_prealign")
             def mqc_data = new File("${params.outdir}/04_reporting/multiqc/multiqc_data")
             def versions = new File("${params.outdir}/pipeline_info/nf_core_cutandrun_software_mqc_versions.yml").text
             assertAll(
-                { assert workflow.success },
-                { assert new File(prealign, 'pretrim_fastqc').listFiles().findAll { it.name.endsWith('_fastqc.zip') }.size() == 4 },
+                { assert new File(prealign, 'pretrim_fastqc').listFiles().findAll { f -> f.name.endsWith('_fastqc.zip') }.size() == 4 },
                 { assert !new File(prealign, 'trimgalore').exists() },
                 { assert versions.contains('FASTQC:') },
-                { assert new File(mqc_data, 'multiqc_fastqc_fastqc_raw.txt').exists() },
+                { assert !versions.contains('TRIMGALORE:') },
+                { assert new File(mqc_data, 'multiqc_fastqc_fastqc_raw.txt').readLines().size() == 5 },
                 { assert !new File(mqc_data, 'multiqc_fastqc_fastqc_trimmed.txt').exists() },
                 { assert !new File(mqc_data, 'multiqc_trim_galore.txt').exists() }
             )

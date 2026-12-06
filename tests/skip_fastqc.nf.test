@@ -5,33 +5,48 @@ nextflow_pipeline {
     tag "pipeline"
     tag "skip_fastqc"
 
-    test("-profile test --only_preqc --skip_fastqc") {
+    test("-profile test --only_preqc --skip_fastqc --save_trimmed, with clipping") {
 
         when {
             params {
-                outdir      = "$outputDir"
-                only_preqc  = true
-                skip_fastqc = true
+                outdir              = "$outputDir"
+                only_preqc          = true
+                skip_fastqc         = true
+                save_trimmed        = true
+                clip_r1             = 2
+                clip_r2             = 2
+                three_prime_clip_r1 = 1
+                three_prime_clip_r2 = 1
+                trim_nextseq        = 20
             }
         }
 
         then {
+            assert workflow.success
             def prealign = new File("${params.outdir}/01_prealign")
+            def trimgalore = new File(prealign, 'trimgalore')
             def mqc_data = new File("${params.outdir}/04_reporting/multiqc/multiqc_data")
+            def versions = new File("${params.outdir}/pipeline_info/nf_core_cutandrun_software_mqc_versions.yml").text
             def fastqc_reports = []
             prealign.eachFileRecurse(groovy.io.FileType.FILES) { f ->
                 if (f.name ==~ /.*_fastqc\.(html|zip)/) {
                     fastqc_reports << f.name
                 }
             }
+            def reports = trimgalore.listFiles().findAll { f -> f.name.endsWith('_trimming_report.json') }.collect { f -> new groovy.json.JsonSlurper().parse(f) }
             assertAll(
-                { assert workflow.success },
                 { assert fastqc_reports.isEmpty() },
                 { assert !new File(prealign, 'pretrim_fastqc').exists() },
                 { assert !new File(prealign, 'trimgalore/fastqc').exists() },
-                { assert new File(prealign, 'trimgalore').listFiles().findAll { it.name.endsWith('_trimming_report.json') }.size() == 4 },
+                { assert reports.size() == 4 },
+                { assert reports.every { r -> !r.command_line.contains('--fastqc') } },
+                { assert reports.every { r -> r.command_line.contains('--nextseq 20') && r.parameters.clip_r1 == 2 && r.parameters.clip_r2 == 2 && r.parameters.three_prime_clip_r1 == 1 && r.parameters.three_prime_clip_r2 == 1 } },
                 { assert new File(mqc_data, 'multiqc_trim_galore.txt').exists() },
-                { assert !mqc_data.listFiles().any { it.name.startsWith('multiqc_fastqc_') } }
+                { assert !mqc_data.listFiles().any { f -> f.name.startsWith('multiqc_fastqc_') } },
+                { assert !new File(mqc_data, 'multiqc_sources.txt').readLines().any { line -> line.startsWith('FastQC') } },
+                { assert !versions.contains('FASTQC:') },
+                { assert ['h3k27me3_R1_1', 'h3k27me3_R1_2', 'igg_ctrl_R1_1', 'igg_ctrl_R1_2'].every { id -> new File(trimgalore, "${id}.trimmed.fastq.gz").exists() } },
+                { assert !trimgalore.list().any { n -> n.contains('_val_') } }
             )
         }
     }
