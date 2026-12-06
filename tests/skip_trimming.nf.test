@@ -25,7 +25,7 @@ nextflow_pipeline {
                 { assert !new File(prealign, 'trimgalore').exists() },
                 { assert versions.contains('FASTQC:') },
                 { assert !versions.contains('TRIMGALORE:') },
-                { assert new File(mqc_data, 'multiqc_fastqc_fastqc_raw.txt').readLines().size() == 5 },
+                { assert new File(mqc_data, 'multiqc_fastqc_fastqc_raw.txt').readLines().drop(1).collect { line -> line.split('\t')[0] }.sort() == ['h3k27me3_R1_1', 'h3k27me3_R1_2', 'igg_ctrl_R1_1', 'igg_ctrl_R1_2'] },
                 { assert !new File(mqc_data, 'multiqc_fastqc_fastqc_trimmed.txt').exists() },
                 { assert !new File(mqc_data, 'multiqc_trim_galore.txt').exists() }
             )

@@ -34,13 +34,16 @@ nextflow_pipeline {
                 }
             }
             def reports = trimgalore.listFiles().findAll { f -> f.name.endsWith('_trimming_report.json') }.collect { f -> new groovy.json.JsonSlurper().parse(f) }
+            def command_lines = reports.collect { r -> r.command_line }
+            def clips = reports.collect { r -> r.parameters.subMap(['clip_r1', 'clip_r2', 'three_prime_clip_r1', 'three_prime_clip_r2']) }
             assertAll(
                 { assert fastqc_reports.isEmpty() },
                 { assert !new File(prealign, 'pretrim_fastqc').exists() },
                 { assert !new File(prealign, 'trimgalore/fastqc').exists() },
                 { assert reports.size() == 4 },
-                { assert reports.every { r -> !r.command_line.contains('--fastqc') } },
-                { assert reports.every { r -> r.command_line.contains('--nextseq 20') && r.parameters.clip_r1 == 2 && r.parameters.clip_r2 == 2 && r.parameters.three_prime_clip_r1 == 1 && r.parameters.three_prime_clip_r2 == 1 } },
+                { assert command_lines.every { c -> !c.contains('--fastqc') } },
+                { assert command_lines.every { c -> c.contains('--nextseq 20') } },
+                { assert clips.unique() == [[clip_r1: 2, clip_r2: 2, three_prime_clip_r1: 1, three_prime_clip_r2: 1]] },
                 { assert new File(mqc_data, 'multiqc_trim_galore.txt').exists() },
                 { assert !mqc_data.listFiles().any { f -> f.name.startsWith('multiqc_fastqc_') } },
                 { assert !new File(mqc_data, 'multiqc_sources.txt').readLines().any { line -> line.startsWith('FastQC') } },
