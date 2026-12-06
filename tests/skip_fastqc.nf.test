@@ -1,0 +1,36 @@
+nextflow_pipeline {
+
+    name "Test pipeline with --skip_fastqc"
+    script "../main.nf"
+    tag "pipeline"
+    tag "skip_fastqc"
+
+    test("-profile test --only_preqc --skip_fastqc") {
+
+        when {
+            params {
+                outdir      = "$outputDir"
+                only_preqc  = true
+                skip_fastqc = true
+            }
+        }
+
+        then {
+            def prealign = new File("${params.outdir}/01_prealign")
+            def mqc_data = new File("${params.outdir}/04_reporting/multiqc/multiqc_data")
+            def fastqc_reports = []
+            prealign.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                if (f.name ==~ /.*_fastqc\.(html|zip)/) {
+                    fastqc_reports << f.name
+                }
+            }
+            assertAll(
+                { assert workflow.success },
+                { assert fastqc_reports.isEmpty() },
+                { assert new File(prealign, 'trimgalore').listFiles().findAll { it.name.endsWith('_trimming_report.json') }.size() == 4 },
+                { assert new File(mqc_data, 'multiqc_trim_galore.txt').exists() },
+                { assert !mqc_data.listFiles().any { it.name.startsWith('multiqc_fastqc_') } }
+            )
+        }
+    }
+}

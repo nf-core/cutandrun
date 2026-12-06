@@ -22,7 +22,7 @@ disable_version_detection: true
 run_modules:
   - custom_content
   - fastqc
-  - cutadapt
+  - trim_galore
   - bowtie2
   - samtools
   - preseq
@@ -32,15 +32,19 @@ run_modules:
 module_order:
   - fastqc:
       name: "FastQC (raw)"
+      anchor: "fastqc_raw"
       info: "This section of the report shows FastQC results before adapter trimming."
       path_filters:
-        - "./fastqc/*.zip"
-  - cutadapt
+        - "*_fastqc.zip"
+      path_filters_exclude:
+        - "*_val_?_fastqc.zip"
+  - trim_galore
   - fastqc:
       name: "FastQC (trimmed)"
+      anchor: "fastqc_trimmed"
       info: "This section of the report shows FastQC results after adapter trimming."
       path_filters:
-        - "./trimgalore/fastqc/*.zip"
+        - "*_val_?_fastqc.zip"
   - bowtie2:
       name: "Bowtie2 (target)"
       path_filters:
@@ -70,29 +74,54 @@ custom_content:
 
 # Don't show % Dups in the General Stats table (we have this from Picard)
 table_columns_visible:
-  fastqc:
+  "FastQC (raw)":
     percent_duplicates: false
+  "FastQC (trimmed)":
+    percent_duplicates: false
+
+table_columns_name:
+  "FastQC (raw)":
+    percent_gc: "GC (raw)"
+    avg_sequence_length: "Avg len (raw)"
+    median_sequence_length: "Median len (raw)"
+    percent_fails: "Failed (raw)"
+    total_sequences: "Seqs (raw)"
+  "FastQC (trimmed)":
+    percent_gc: "GC (trim)"
+    avg_sequence_length: "Avg len (trim)"
+    median_sequence_length: "Median len (trim)"
+    percent_fails: "Failed (trim)"
+    total_sequences: "Seqs (trim)"
 
 extra_fn_clean_trim:
   - ".spikein"
   - ".target"
   - ".target.filtered"
-  - "_1"
-  - "_2"
-  - "_1_val_1"
-  - "_2_val_2"
+  - "_val_1"
+  - "_val_2"
+  - "_raw"
+
+# meta.id is <group>_R<n> and never ends in _1 or _2
+table_sample_merge:
+  "Read 1":
+    - type: regex
+      pattern: "_1$"
+  "Read 2":
+    - type: regex
+      pattern: "_2$"
+
+# Group the reads through table_sample_merge, as FastQC does
+trim_galore_config:
+  auto_group_pairs: false
 
 section_comments:
-  fastqc_raw_fastqc_per_base_sequence_content: >
+  fastqc_raw_fastqc_raw_per_base_sequence_content: >
     Discordant sequence content at the beginning of the reads are common phenomenon for CUT&TAG/RUN reads. Failing to pass the Per-base sequence content does not mean your data failed.
     - It can be due to the Tn5 preference.
     - What you might be detecting is the 10-bp periodicity that shows up as a sawtooth pattern in the length distribution. If so, this is normal and will not affect alignment or peak calling. In any case we do not recommend trimming as the bowtie2 parameters that we list will give accurate mapping information without trimming.
 
 # Customise the module search patterns to speed up execution time
 sp:
-  cutadapt:
-    fn: "*trimming_report.txt"
-
   samtools/stats:
     fn: "*.stats"
   samtools/flagstat:

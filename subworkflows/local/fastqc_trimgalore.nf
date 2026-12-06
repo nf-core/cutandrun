@@ -3,7 +3,7 @@
  */
 
 include { FASTQC     } from '../../modules/nf-core/fastqc'
-include { TRIMGALORE } from '../../modules/local/for_patch/trimgalore'
+include { TRIMGALORE } from '../../modules/nf-core/trimgalore'
 
 workflow FASTQC_TRIMGALORE {
     take:
@@ -16,7 +16,7 @@ workflow FASTQC_TRIMGALORE {
 
     fastqc_html = Channel.empty()
     fastqc_zip = Channel.empty()
-    if (!skip_fastqc) {
+    if (!skip_fastqc && skip_trimming) {
         FASTQC(reads).html.set { fastqc_html }
         fastqc_zip = FASTQC.out.zip
         ch_versions = ch_versions.mix(FASTQC.out.versions)
@@ -25,16 +25,26 @@ workflow FASTQC_TRIMGALORE {
     trim_html = Channel.empty()
     trim_zip = Channel.empty()
     trim_log = Channel.empty()
+    trim_json = Channel.empty()
     ch_output_reads = reads
     if (!skip_trimming) {
         TRIMGALORE(
             reads
         )
         ch_output_reads = TRIMGALORE.out.reads
-        trim_html = TRIMGALORE.out.html
-        trim_zip = TRIMGALORE.out.zip
         trim_log = TRIMGALORE.out.log
-        ch_versions = ch_versions.mix(TRIMGALORE.out.versions)
+        trim_json = TRIMGALORE.out.json
+        // Trim Galore names its pre-trim reports *_raw_fastqc.*
+        fastqc_html = TRIMGALORE.out.html
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> f.name.endsWith('_raw_fastqc.html') }] }
+            .filter { _meta, files -> !files.isEmpty() }
+        fastqc_zip = TRIMGALORE.out.zip
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> f.name.endsWith('_raw_fastqc.zip') }] }
+            .filter { _meta, files -> !files.isEmpty() }
+        trim_html = TRIMGALORE.out.html
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> !f.name.endsWith('_raw_fastqc.html') }] }
+        trim_zip = TRIMGALORE.out.zip
+            .map { meta, files -> [meta, [files].flatten().findAll { f -> !f.name.endsWith('_raw_fastqc.zip') }] }
     }
 
     emit:
@@ -45,4 +55,5 @@ workflow FASTQC_TRIMGALORE {
     trim_html   // channel: [ val(meta), [ html ] ]
     trim_zip    // channel: [ val(meta), [ zip ] ]
     trim_log    // channel: [ val(meta), [ txt ] ]
+    trim_json   // channel: [ val(meta), [ json ] ]
 }
