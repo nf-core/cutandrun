@@ -408,7 +408,7 @@
             ],
             [
                 "h3k27me3_R1.spikein.bowtie2.log:md5,ec2e4eb604b2f4b4e0fdaee0154d7465",
-                "igg_ctrl_R1.spikein.bowtie2.log:md5,eac16ebb3955cf654d9b8de07c06614c",
+                "igg_ctrl_R1.spikein.bowtie2.log:md5,020f89979a5156d509739d524d2d725f",
                 "igg_ctrl_R1.flagstat:md5,145dae8ae9bdb4b2db482a8cf9f982d1",
                 "igg_ctrl_R1.idxstats:md5,f429054e17a0d94f4a20985c2d077533",
                 "igg_ctrl_R1.stats:md5,7d722f172d7bac75a93a9375bdad9e67",
@@ -438,11 +438,11 @@
                 "igg_ctrl_R1.target.markdup.sorted.bam:md5,add2b83d952642eaaec8471abed4075c",
                 "igg_ctrl_R1.target.markdup.sorted.bam.bai:md5,859dccbf54d7f0aceae0d2fcefb372a8",
                 "h3k27me3_R1.sorted.bedGraph:md5,2f668915fb6cf72b33bf7c7ea65daebb",
-                "igg_ctrl_R1.sorted.bedGraph:md5,9530d6cc4289ff32c34b3357fbcd0ef0",
+                "igg_ctrl_R1.sorted.bedGraph:md5,fbc5c9f017225954e5cdb9655cdf55c3",
                 "h3k27me3_R1.clipped.bedGraph:md5,2f668915fb6cf72b33bf7c7ea65daebb",
-                "igg_ctrl_R1.clipped.bedGraph:md5,9530d6cc4289ff32c34b3357fbcd0ef0",
+                "igg_ctrl_R1.clipped.bedGraph:md5,fbc5c9f017225954e5cdb9655cdf55c3",
                 "h3k27me3_R1.bigWig:md5,e4f91f606e6f780ad266df07fc3129e4",
-                "igg_ctrl_R1.bigWig:md5,512e32ef1fd6dc6b4df7e5015983cf30",
+                "igg_ctrl_R1.bigWig:md5,e81047153aa8f1542b9e642367a21fb5",
                 "h3k27me3_R1.seacr.peaks.stringent.bed:md5,daa70cf3a6e9feb896e92463f14e2f6d",
                 "h3k27me3.seacr.consensus.peak_counts.bed:md5,edf52a5e0671bcf4c62c5b40e0ee97d1",
                 "h3k27me3.seacr.consensus.peaks.awk.bed:md5,edf52a5e0671bcf4c62c5b40e0ee97d1",
@@ -469,7 +469,7 @@
                 "hg38-chr20-genes.bed.gz.tbi:md5,c3f143b710b6dfadd6275a1cc657e4de",
                 "hg38-chr20.fa:md5,d7d903cf9d61cea37e1cde1af3698f1f",
                 "hg38-chr20.fa.fai:md5,f2db4b6ae995effacd60284066b26a97",
-                "igg_ctrl_R1.bigWig:md5,512e32ef1fd6dc6b4df7e5015983cf30",
+                "igg_ctrl_R1.bigWig:md5,e81047153aa8f1542b9e642367a21fb5",
                 "igv_files.txt:md5,eb36e9a969cff7736c9e2e0ed6fc84d7",
                 "igv_session.xml:md5,5652bc85d2d487dbcac7fdea36fde9ee",
                 "cutadapt_filtered_reads_plot.txt:md5,fbb21dd6aab093f2df4a86f233269611",
@@ -495,10 +495,10 @@
                 "samtools-idxstats-mapped-reads-plot_Observed_over_Expected_Counts.txt:md5,c19cc35badede739b4dae61da8ee5b9b"
             ]
         ],
-        "timestamp": "2026-04-30T11:22:16.220241418",
+        "timestamp": "2026-12-05T21:26:05.371989",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.04.0"
+            "nextflow": "26.10.7"
         }
     }
 }

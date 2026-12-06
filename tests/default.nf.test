@@ -30,4 +30,26 @@ nextflow_pipeline {
             )
         }
     }
+
+    test("-profile test --only_alignment --skip_fastqc --spikein_no_overlap") {
+
+        when {
+            params {
+                outdir             = "$outputDir"
+                only_alignment     = true
+                skip_fastqc        = true
+                spikein_no_overlap = true
+            }
+        }
+
+        then {
+            def spikein_log = "${outputDir}/02_alignment/bowtie2/spikein/log"
+            assert workflow.success
+            // Spike-in logs from --no-overlap --no-dovetail alignment
+            assertAll(
+                { assert path("${spikein_log}/h3k27me3_R1.spikein.bowtie2.log").md5 == "ec2e4eb604b2f4b4e0fdaee0154d7465" },
+                { assert path("${spikein_log}/igg_ctrl_R1.spikein.bowtie2.log").md5 == "eac16ebb3955cf654d9b8de07c06614c" }
+            )
+        }
+    }
 }

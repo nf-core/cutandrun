@@ -383,6 +383,12 @@
                     "default": true,
                     "description": "Use --end-to-end mode of Bowtie2 during alignment"
                 },
+                "spikein_no_overlap": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-clone",
+                    "description": "Discard spike-in read pairs whose mates overlap (Bowtie2 --no-overlap --no-dovetail), as in versions up to 3.2.2.",
+                    "help_text": "By default spike-in reads use the same pairing flags as target reads, so fragments shorter than twice the read length are counted. Set this only to reproduce spike-in scale factors from earlier releases. Only affects `--normalisation_mode Spikein`."
+                },
                 "normalisation_mode": {
                     "type": "string",
                     "default": "Spikein",
