@@ -1,0 +1,66 @@
+nextflow_pipeline {
+
+    name "Test command-line parameter types"
+    script "../main.nf"
+    tag "pipeline"
+    tag "cli_params"
+
+    test("-profile test -stub, every boolean/integer/number param on the command line") {
+
+        // run_* are derived in conf/flowswitch.config; nf-schema reads help_full/show_hidden before params are typed
+        def excluded = ['help_full', 'show_hidden']
+        def schema = new groovy.json.JsonSlurper().parse(new File("${baseDir}/nextflow_schema.json"))
+        def schemaKeys = [] as Set
+        def expected = [:]
+        schema['$defs'].each { _group, defs ->
+            defs.properties.each { name, prop ->
+                schemaKeys << name
+                if (!(prop.type in ['boolean', 'integer', 'number']) || name.startsWith('run_') || name in excluded) {
+                    return
+                }
+                def value = prop.containsKey('default') ? prop.default : (prop.type == 'boolean' ? false : null)
+                if (value != null) {
+                    expected[name] = [type: prop.type, value: value]
+                }
+            }
+        }
+        def nonDefault = [only_input: true, skip_fastqc: true, clip_r1: 5, seacr_peak_threshold: 0.01, dt_qc_bam_binsize: 1000, macs2_pvalue: 0.05]
+        nonDefault.each { name, value ->
+            assert expected[name]?.value != value
+            expected[name] = [type: value instanceof Boolean ? 'boolean' : value instanceof Integer ? 'integer' : 'number', value: value]
+        }
+
+        options "-stub " + expected.collect { name, e -> "--${name} ${e.value}" }.join(' ')
+
+        when {
+            params {
+                outdir = "$outputDir"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def dump = new File("${outputDir}/pipeline_info").listFiles()?.find { f -> f.name ==~ /params_.*\.json/ }
+            assert dump
+            def dumped = new groovy.json.JsonSlurper().parse(dump)
+            def isType = [
+                boolean: { v -> v instanceof Boolean },
+                integer: { v -> v instanceof Integer || v instanceof Long },
+                number: { v -> v instanceof Number },
+            ]
+            def wrong = expected.findAll { name, e ->
+                def v = dumped[name]
+                !(isType[e.type](v) && v == e.value)
+            }.collect { name, e -> "${name}: expected ${e.type} ${e.value}, got ${dumped[name]?.getClass()?.simpleName} ${dumped[name]}" }
+            assert expected.size() > 50
+            assert wrong == []
+            assert (schemaKeys - dumped.keySet()) == [] as Set
+            assert (dumped.keySet() - schemaKeys) - ['genomes', 'modules_testdata_base_path'] == [] as Set
+            def block = new File("${baseDir}/main.nf").text.find(/(?ms)^params \{\n(.*?)^\}/) { _all, body -> body }
+            assert block
+            def declared = (block =~ /(?m)^\s+(\w+):/).collect { m -> m[1] } as Set
+            assert (schemaKeys - 'help') - declared == [] as Set
+            assert declared - schemaKeys == [] as Set
+        }
+    }
+}
