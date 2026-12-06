@@ -27,6 +27,8 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert fastqc_reports.isEmpty() },
+                { assert !new File(prealign, 'pretrim_fastqc').exists() },
+                { assert !new File(prealign, 'trimgalore/fastqc').exists() },
                 { assert new File(prealign, 'trimgalore').listFiles().findAll { it.name.endsWith('_trimming_report.json') }.size() == 4 },
                 { assert new File(mqc_data, 'multiqc_trim_galore.txt').exists() },
                 { assert !mqc_data.listFiles().any { it.name.startsWith('multiqc_fastqc_') } }
