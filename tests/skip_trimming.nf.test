@@ -1,0 +1,34 @@
+nextflow_pipeline {
+
+    name "Test pipeline with --skip_trimming"
+    script "../main.nf"
+    tag "pipeline"
+    tag "skip_trimming"
+
+    test("-profile test --only_preqc --skip_trimming") {
+
+        when {
+            params {
+                outdir        = "$outputDir"
+                only_preqc    = true
+                skip_trimming = true
+            }
+        }
+
+        then {
+            assert workflow.success
+            def prealign = new File("${params.outdir}/01_prealign")
+            def mqc_data = new File("${params.outdir}/04_reporting/multiqc/multiqc_data")
+            def versions = new File("${params.outdir}/pipeline_info/nf_core_cutandrun_software_mqc_versions.yml").text
+            assertAll(
+                { assert new File(prealign, 'pretrim_fastqc').listFiles().findAll { f -> f.name.endsWith('_fastqc.zip') }.size() == 4 },
+                { assert !new File(prealign, 'trimgalore').exists() },
+                { assert versions.contains('FASTQC:') },
+                { assert !versions.contains('TRIMGALORE:') },
+                { assert new File(mqc_data, 'multiqc_fastqc_fastqc_raw.txt').readLines().drop(1).collect { line -> line.split('\t')[0] }.sort() == ['h3k27me3_R1_1', 'h3k27me3_R1_2', 'igg_ctrl_R1_1', 'igg_ctrl_R1_2'] },
+                { assert !new File(mqc_data, 'multiqc_fastqc_fastqc_trimmed.txt').exists() },
+                { assert !new File(mqc_data, 'multiqc_trim_galore.txt').exists() }
+            )
+        }
+    }
+}

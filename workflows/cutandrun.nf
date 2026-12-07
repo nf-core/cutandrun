@@ -100,6 +100,7 @@ workflow CUTANDRUN {
 
     ch_input
         .map { meta, fastq ->
+            // MultiQC's table_sample_merge needs ids that never end in _1 or _2
             meta.id = meta.id.split("_")[0..-2].join("_")
             [meta, fastq]
         }
@@ -152,7 +153,7 @@ workflow CUTANDRUN {
         ch_versions = ch_versions.mix(FASTQC_TRIMGALORE.out.versions)
         ch_multiqc_files = ch_multiqc_files.mix(FASTQC_TRIMGALORE.out.fastqc_zip.collect { it[1] }.ifEmpty([]))
         ch_multiqc_files = ch_multiqc_files.mix(FASTQC_TRIMGALORE.out.trim_zip.collect { it[1] }.ifEmpty([]))
-        ch_multiqc_files = ch_multiqc_files.mix(FASTQC_TRIMGALORE.out.trim_log.collect { it[1] }.ifEmpty([]))
+        ch_multiqc_files = ch_multiqc_files.mix(FASTQC_TRIMGALORE.out.trim_json.collect { it[1] }.ifEmpty([]))
     }
     //EXAMPLE CHANNEL STRUCT: [[id:h3k27me3_R1, group:h3k27me3, replicate:1, single_end:false, is_control:false], [READS]]
     //FASTQC_TRIMGALORE.out.reads | view
@@ -850,6 +851,7 @@ workflow CUTANDRUN {
         if (multiqc_config) {
             multiqc_configs << file(multiqc_config, checkIfExists: true)
         }
+        def multiqc_logo_file = multiqc_logo ? file(multiqc_logo, checkIfExists: true) : []
 
         MULTIQC(
             ch_multiqc_files.flatten().collect().map { files ->
@@ -857,13 +859,13 @@ workflow CUTANDRUN {
                     [id: 'cutandrun'],
                     files,
                     multiqc_configs,
-                    multiqc_logo ? file(multiqc_logo, checkIfExists: true) : [],
+                    multiqc_logo_file,
                     [],
                     [],
                 ]
             }
         )
-        multiqc_report = MULTIQC.out.report.map { _meta, report -> [report] }.toList()
+        multiqc_report = MULTIQC.out.report.map { _meta, report -> report }.toList()
     }
 
     emit:

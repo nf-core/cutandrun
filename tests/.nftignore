@@ -6,13 +6,10 @@
 04_reporting/deeptools_qc/*.plotFingerprint.pdf
 04_reporting/deeptools_qc/all_target_bams.plotCorrelation.pdf
 04_reporting/deeptools_qc/all_target_bams.plotPCA.pdf
-04_reporting/multiqc/multiqc_data/cutadapt_trimmed_sequences_plot_3_Counts.txt
-04_reporting/multiqc/multiqc_data/cutadapt_trimmed_sequences_plot_3_Obs_Exp.txt
-04_reporting/multiqc/multiqc_data/fastqc_top_overrepresented_sequences_table.txt
+04_reporting/multiqc/multiqc_data/fastqc_{raw,trimmed}_top_overrepresented_sequences_table.txt
 04_reporting/multiqc/multiqc_data/llms-full.txt
 04_reporting/multiqc/multiqc_data/multiqc.log
 04_reporting/multiqc/multiqc_data/multiqc.parquet
-04_reporting/multiqc/multiqc_data/multiqc_cutadapt.txt
 04_reporting/multiqc/multiqc_data/multiqc_data.json
 04_reporting/multiqc/multiqc_data/multiqc_general_stats.txt
 04_reporting/multiqc/multiqc_data/multiqc_samtools_idxstats.txt
