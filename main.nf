@@ -61,6 +61,10 @@ workflow NFCORE_CUTANDRUN {
         file("${projectDir}/assets/dummy_file.txt", checkIfExists: true),
         ["bowtie2"],
         callers,
+        params.multiqc_config,
+        params.multiqc_logo,
+        params.multiqc_methods_description,
+        params.outdir,
     )
 
     emit:
@@ -104,8 +108,7 @@ workflow {
         params.plaintext_email,
         params.outdir,
         params.monochrome_logs,
-        params.hook_url,
-        NFCORE_CUTANDRUN.out.multiqc_report,
+        NFCORE_CUTANDRUN.out.multiqc_report
     )
 }
 

@@ -1,10 +1,12 @@
 lint:
   nf_test_content: false
-nf_core_version: 3.4.1
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   author: Chris Cheshire, Charlotte West and Tamara Hodgetts
-  description: Analysis pipeline for CUT&RUN and CUT&TAG experiments that includes sequencing QC, spike-in normalisation, IgG control normalisation, peak calling and downstream peak analysis.
+  description: Analysis pipeline for CUT&RUN and CUT&TAG experiments that includes
+    sequencing QC, spike-in normalisation, IgG control normalisation, peak calling
+    and downstream peak analysis.
   force: false
   is_nfcore: true
   name: cutandrun
