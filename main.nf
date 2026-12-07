@@ -90,6 +90,7 @@ params {
     dedup_target_reads: Boolean
     remove_linear_duplicates: Boolean
     end_to_end: Boolean
+    spikein_no_overlap: Boolean
     normalisation_mode: String?
     normalisation_binsize: Integer
     peakcaller: String?
