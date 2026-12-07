@@ -5,6 +5,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Major Changes
+
+- Spike-in reads are now aligned with the same Bowtie2 pairing flags as target reads, which changes spike-in scale factors; set `--spikein_no_overlap` to restore the previous behaviour [#324](https://github.com/nf-core/cutandrun/pull/324)
+
 ### Enhancements
 
 - Replaced `bin/check_samplesheet.py` with `nf-schema` validation. Per-row checks (required columns, FASTQ extensions, no-spaces, file existence) are now driven by `assets/schema_input.json`; cross-row checks (referenced controls exist, contiguous replicate ids, duplicate rows, `--use_control` consistency) and the replicate-aware control pairing are handled in Groovy in `subworkflows/local/utils_nfcore_cutandrun_pipeline`. Adds nf-test unit tests for the new function.
@@ -17,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Converted `GRCh37`, `GRCh38`, `GRCm38`, and `GRCm39` blacklists to Ensembl contig names (pairing `GRCh38`/`GRCm38`/`GRCm39-blacklist.bed` with a `chr`-named FASTA silently filters nothing) [#288](https://github.com/nf-core/cutandrun/pull/288)
 - Pointed `GRCh38` in `conf/igenomes.config` to `hg38-blacklist.bed` [#288](https://github.com/nf-core/cutandrun/pull/288)
 - Added `assets/blacklists/CHM13-blacklist.bed` from Nordin et al. (2023) [#288](https://github.com/nf-core/cutandrun/pull/288)
+- Fixed the MultiQC report missing its Bowtie2 target and spike-in sections [#327](https://github.com/nf-core/cutandrun/pull/327)
 
 ## [3.2.2] - 2024-02-01
 
