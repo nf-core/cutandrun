@@ -1,4 +1,5 @@
 process FRAG_LEN_HIST {
+    tag "${meta.id}"
     label 'process_medium'
 
     conda "conda-forge::python=3.8.3 conda-forge::pandas=1.3.3"
@@ -7,11 +8,11 @@ process FRAG_LEN_HIST {
         : 'biocontainers/mulled-v2-f42a44964bca5225c7860882e231a7b5488b5485:47ef981087c59f79fdbcab4d9d7316e9ac2e688d-0'}"
 
     input:
-    path raw_fragments
+    tuple val(meta), path(raw_fragments)
     path frag_len_header_multiqc
 
     output:
-    path '*frag_len_mqc.yml', emit: frag_len_mqc
+    tuple val(meta), path('*frag_len_mqc.yml'), emit: frag_len_mqc
     path "versions.yml", emit: versions
 
     when:
