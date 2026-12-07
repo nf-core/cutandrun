@@ -43,12 +43,16 @@ module_order:
         - "./trimgalore/fastqc/*.zip"
   - bowtie2:
       name: "Bowtie2 (target)"
+      anchor: "bowtie2_target"
       path_filters:
-        - "./bowtie2/*.bowtie2.log"
+        - "*.bowtie2.log"
+      path_filters_exclude:
+        - "*.spikein.bowtie2.log"
   - bowtie2:
       name: "Bowtie2 (spike-in)"
+      anchor: "bowtie2_spikein"
       path_filters:
-        - "./bowtie2_spikein/*.bowtie2.log"
+        - "*.spikein.bowtie2.log"
   - samtools:
       name: "Samtools alignment scores"
   - preseq:
