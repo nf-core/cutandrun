@@ -788,7 +788,7 @@ workflow CUTANDRUN {
             .map { list ->
                 def output = []
                 list.each { v -> output.add(v[1]) }
-                output
+                [[id: 'fragment_lengths'], output]
             }
         //ch_frag_len | view
 
