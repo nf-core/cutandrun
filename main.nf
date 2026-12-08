@@ -33,8 +33,8 @@ params {
     genome: String?
     bowtie2: String? = getGenomeAttribute('bowtie2')
     gtf: String? = getGenomeAttribute('gtf')
-    gene_bed: String?
-    blacklist: String?
+    gene_bed: String? = getGenomeAttribute('bed12')
+    blacklist: String? = getGenomeAttribute('blacklist')
     spikein_genome: String?
     spikein_bowtie2: String? = getGenomeAttributeSpikeIn('bowtie2')
     spikein_fasta: String? = getGenomeAttributeSpikeIn('fasta')
