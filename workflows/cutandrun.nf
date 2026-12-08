@@ -81,6 +81,10 @@ workflow CUTANDRUN {
     ch_dummy_file
     prepare_tool_indices
     callers
+    multiqc_config
+    multiqc_logo
+    multiqc_methods_description
+    outdir
 
     main:
 
@@ -810,43 +814,47 @@ workflow CUTANDRUN {
         //
         // Collate and save software versions
         //
-        def topic_versions = channel.topic('versions')
+        def topic_versions = channel.topic("versions")
             .distinct()
             .branch { entry ->
                 versions_file: entry instanceof Path
                 versions_tuple: true
             }
+
         def topic_versions_string = topic_versions.versions_tuple
-            .map { process, tool, version -> [process[process.lastIndexOf(':') + 1..-1], "  ${tool}: ${version}"] }
+            .map { process, tool, version ->
+                [process[process.lastIndexOf(':') + 1..-1], "  ${tool}: ${version}"]
+            }
             .groupTuple(by: 0)
             .map { process, tool_versions ->
                 tool_versions.unique().sort()
                 "${process}:\n${tool_versions.join('\n')}"
             }
-        softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
+
+        def ch_collated_versions = softwareVersionsToYAML(ch_versions.mix(topic_versions.versions_file))
             .mix(topic_versions_string)
-            .collectFile(storeDir: "${params.outdir}/pipeline_info", name: 'nf_core_cutandrun_software_mqc_versions.yml', sort: true, newLine: true)
-            .set { ch_collated_versions }
+            .collectFile(storeDir: "${outdir}/pipeline_info", name: 'nf_core_cutandrun_software_mqc_versions.yml', sort: true, newLine: true)
 
         //
         // MODULE: MultiQC
         //
-        summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
-        ch_workflow_summary = Channel.value(paramsSummaryMultiqc(summary_params))
-        ch_multiqc_custom_methods_description = params.multiqc_methods_description ? file(params.multiqc_methods_description, checkIfExists: true) : file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true)
-        ch_methods_description = Channel.value(methodsDescriptionText(ch_multiqc_custom_methods_description))
+        def summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
+        def ch_workflow_summary = channel.value(paramsSummaryMultiqc(summary_params))
+        def ch_multiqc_custom_methods_description = multiqc_methods_description ? file(multiqc_methods_description, checkIfExists: true) : file("${projectDir}/assets/methods_description_template.yml", checkIfExists: true)
+        def ch_methods_description = channel.value(methodsDescriptionText(ch_multiqc_custom_methods_description))
         ch_multiqc_files = ch_multiqc_files.mix(ch_workflow_summary.collectFile(name: 'workflow_summary_mqc.yaml'))
         ch_multiqc_files = ch_multiqc_files.mix(ch_collated_versions)
         ch_multiqc_files = ch_multiqc_files.mix(ch_methods_description.collectFile(name: 'methods_description_mqc.yaml', sort: false))
 
+        // The pipeline MultiQC config is always used; a user-supplied --multiqc_config is applied on top of it
         def multiqc_configs = [file("${projectDir}/assets/multiqc_config.yml", checkIfExists: true)]
-        if (params.multiqc_config) {
-            multiqc_configs << file(params.multiqc_config, checkIfExists: true)
+        if (multiqc_config) {
+            multiqc_configs << file(multiqc_config, checkIfExists: true)
         }
-        def multiqc_logo_file = params.multiqc_logo ? file(params.multiqc_logo, checkIfExists: true) : []
+        def multiqc_logo_file = multiqc_logo ? file(multiqc_logo, checkIfExists: true) : []
 
         MULTIQC(
-            ch_multiqc_files.collect().map { files ->
+            ch_multiqc_files.flatten().collect().map { files ->
                 [
                     [id: 'cutandrun'],
                     files,

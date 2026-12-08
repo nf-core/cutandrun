@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Enhancements
 
+- Updated pipeline template to nf-core/tools `4.2.2`.
 - Replaced `bin/check_samplesheet.py` with `nf-schema` validation. Per-row checks (required columns, FASTQ extensions, no-spaces, file existence) are now driven by `assets/schema_input.json`; cross-row checks (referenced controls exist, contiguous replicate ids, duplicate rows, `--use_control` consistency) and the replicate-aware control pairing are handled in Groovy in `subworkflows/local/utils_nfcore_cutandrun_pipeline`. Adds nf-test unit tests for the new function.
 - Updated Trim Galore to 2.7.0 from the nf-core module; Trim Galore 2.x also detects and trims poly-G tails [#325](https://github.com/nf-core/cutandrun/pull/325)
 - Updated MultiQC to 1.35, whose new Trim Galore section reads the now-published JSON reports and replaces the Cutadapt section [#325](https://github.com/nf-core/cutandrun/pull/325)
