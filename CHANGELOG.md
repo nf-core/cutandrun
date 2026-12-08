@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixes
 
+- Fixed the MultiQC report missing its fragment length distribution and peak reproducibility sections [#328](https://github.com/nf-core/cutandrun/pull/328)
 - Fixed output documentation where sections 5 and 6 of output docs were hidden [#232](https://github.com/nf-core/cutandrun/pull/232)
 - Fixed the MultiQC report missing its Bowtie2 target and spike-in sections [#327](https://github.com/nf-core/cutandrun/pull/327)
 - Fixed the empty FastQC sections and the missing read 2 rows in the MultiQC report [#325](https://github.com/nf-core/cutandrun/pull/325)
