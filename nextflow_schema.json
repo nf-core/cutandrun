@@ -144,7 +144,6 @@
                 },
                 "igenomes_base": {
                     "type": "string",
-                    "format": "directory-path",
                     "description": "The base path to the igenomes reference files",
                     "fa_icon": "fas fa-ban",
                     "hidden": true,
@@ -325,8 +324,8 @@
                     "type": "integer",
                     "default": 0,
                     "fa_icon": "fas fa-align-justify",
-                    "description": "Instructs Trim Galore to apply the --nextseq=X option, to trim based on quality after removing poly-G tails.",
-                    "help_text": "This enables the option Cutadapt `--nextseq-trim=3'CUTOFF` option via Trim Galore, which will set a quality cutoff (that is normally given with -q instead), but qualities of G bases are ignored. This trimming is in common for the NextSeq- and NovaSeq-platforms, where basecalls without any signal are called as high-quality G bases."
+                    "description": "Instructs Trim Galore to apply the --nextseq=X option, to quality-trim while ignoring the quality of G bases.",
+                    "help_text": "This enables Trim Galore's `--nextseq` option, which will set a quality cutoff (that is normally given with -q instead), but qualities of G bases are ignored. This trimming is in common for the NextSeq- and NovaSeq-platforms, where basecalls without any signal are called as high-quality G bases."
                 }
             },
             "fa_icon": "fas fa-cut"
@@ -382,6 +381,12 @@
                     "fa_icon": "fas fa-clone",
                     "default": true,
                     "description": "Use --end-to-end mode of Bowtie2 during alignment"
+                },
+                "spikein_no_overlap": {
+                    "type": "boolean",
+                    "fa_icon": "fas fa-clone",
+                    "description": "Discard spike-in read pairs whose mates overlap (Bowtie2 --no-overlap --no-dovetail), as in versions up to 3.2.2.",
+                    "help_text": "By default spike-in reads use the same pairing flags as target reads, so fragments shorter than twice the read length are counted. Set this only to reproduce spike-in scale factors from earlier releases. Only affects `--normalisation_mode Spikein`."
                 },
                 "normalisation_mode": {
                     "type": "string",
@@ -665,13 +670,6 @@
                     "fa_icon": "fas fa-palette",
                     "hidden": true
                 },
-                "hook_url": {
-                    "type": "string",
-                    "description": "Incoming hook URL for messaging service",
-                    "fa_icon": "fas fa-people-group",
-                    "help_text": "Incoming hook URL for messaging service. Currently, MS Teams and Slack are supported.",
-                    "hidden": true
-                },
                 "multiqc_config": {
                     "type": "string",
                     "format": "file-path",
@@ -706,7 +704,7 @@
                 },
                 "trace_report_suffix": {
                     "type": "string",
-                    "fa_icon": "far calendar",
+                    "fa_icon": "far fa-calendar",
                     "description": "Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.",
                     "hidden": true
                 },
