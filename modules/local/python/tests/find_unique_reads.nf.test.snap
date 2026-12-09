@@ -7,7 +7,7 @@
                         {
                             "id": "test"
                         },
-                        "test_unique_alignments.txt:md5,d81cf70e5af6e0aeae3f4b09dfaad8a4"
+                        "test_unique_alignments.txt:md5,e0cf77b9d215e6e1c7fd73a44419a13e"
                     ]
                 ],
                 "1": [
@@ -15,7 +15,7 @@
                         {
                             "id": "test"
                         },
-                        "test_metrics.txt:md5,e724bc25736a67a169027830669114b5"
+                        "test_metrics.txt:md5,b7368dca68d86cb11e898b05b593830e"
                     ]
                 ],
                 "2": [
@@ -23,7 +23,7 @@
                         {
                             "id": "test"
                         },
-                        "test_mqc.tsv:md5,d90405324518fecd9e891b8b6bb7a74b"
+                        "test_mqc.tsv:md5,352ce723c1a29e5de62d84229d5200dc"
                     ]
                 ],
                 "3": [
@@ -34,7 +34,7 @@
                         {
                             "id": "test"
                         },
-                        "test_mqc.tsv:md5,d90405324518fecd9e891b8b6bb7a74b"
+                        "test_mqc.tsv:md5,352ce723c1a29e5de62d84229d5200dc"
                     ]
                 ],
                 "metrics": [
@@ -42,7 +42,7 @@
                         {
                             "id": "test"
                         },
-                        "test_metrics.txt:md5,e724bc25736a67a169027830669114b5"
+                        "test_metrics.txt:md5,b7368dca68d86cb11e898b05b593830e"
                     ]
                 ],
                 "txt": [
@@ -50,7 +50,7 @@
                         {
                             "id": "test"
                         },
-                        "test_unique_alignments.txt:md5,d81cf70e5af6e0aeae3f4b09dfaad8a4"
+                        "test_unique_alignments.txt:md5,e0cf77b9d215e6e1c7fd73a44419a13e"
                     ]
                 ],
                 "versions": [
@@ -62,7 +62,7 @@
             "nf-test": "0.9.3",
             "nextflow": "25.04.0"
         },
-        "timestamp": "2026-12-04T14:37:23.391558"
+        "timestamp": "2026-12-09T11:27:44.757698"
     },
     "handles an empty BED file": {
         "content": [

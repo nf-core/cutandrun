@@ -7,12 +7,14 @@ nextflow_process {
     tag "modules_local"
     tag "find_unique_reads"
 
-    // la_duplicates.bed holds two linear-amplification duplicate sets plus one unique read:
+    // la_duplicates.bed holds three linear-amplification duplicate sets plus one unique read:
     //   + strand, chr1 start 100: readA (MAPQ 10) then readB (MAPQ 9)  -> keep readA
     //       Fails if MAPQ is compared as text, where "10" < "9".
     //   - strand, chr1 end 600:   readC (MAPQ 42) then readD (MAPQ 3)  -> keep readC
     //       Fails on the original reversed comparison, which kept the lower MAPQ.
     //   chr2:                     readE (MAPQ 0), no duplicate         -> keep readE
+    //   + strand, chr1 start 700: readF (MAPQ 9) then readG (MAPQ 10)  -> keep readG
+    //       Fails if the first read of a duplicate set is never replaced.
     // Read 2 lines are present and must be ignored.
 
     test("keeps the highest MAPQ alignment per duplicate set") {
@@ -35,12 +37,12 @@ nextflow_process {
             def mqc     = path(process.out.linear_metrics_mqc[0][1]).readLines()
             assertAll(
                 { assert process.success },
-                { assert kept == ['readA', 'readC', 'readE'] },
-                { assert metrics.contains("Reads before filtering\t5") },
-                { assert metrics.contains("LA duplicates removed (n)\t2") },
-                { assert metrics.contains("LA duplicates removed (%)\t40.0") },
-                { assert metrics.contains("Unique reads after LA duplicate removal\t3") },
-                { assert mqc.last() == "LA duplicates removed (%)\t40.0" },
+                { assert kept == ['readA', 'readC', 'readE', 'readG'] },
+                { assert metrics.contains("Reads before filtering\t7") },
+                { assert metrics.contains("LA duplicates removed (n)\t3") },
+                { assert metrics.contains("LA duplicates removed (%)\t42.86") },
+                { assert metrics.contains("Unique reads after LA duplicate removal\t4") },
+                { assert mqc.last() == "LA duplicates removed (%)\t42.86" },
                 { assert snapshot(process.out).match() }
             )
         }
