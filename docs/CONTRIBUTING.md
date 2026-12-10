@@ -147,6 +147,7 @@ Use the following naming schemes for channels to make the channel flow easier to
 
 Parameters should be initialised and defined with default values within the `params` scope in `nextflow.config`.
 They should also be documented in the pipeline JSON schema.
+Each parameter must also be declared with its type in the `params` block in `main.nf`, or a command-line value reaches the pipeline as a string.
 
 To update `nextflow_schema.json`, run:
 
@@ -155,6 +156,8 @@ nf-core pipelines schema build
 ```
 
 The schema builder interface that loads in your browser should automatically update the defaults in the parameter documentation.
+
+The schema builder does not read the `params` block in `main.nf`: keep `fasta`, `bowtie2`, `gtf`, `gene_bed`, `blacklist`, `spikein_fasta` and `spikein_bowtie2` in the schema when it offers to remove them.
 
 #### Default processes resource requirements
 

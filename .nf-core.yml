@@ -1,5 +1,7 @@
 lint:
   nf_test_content: false
+  # nf-core tools cannot read the typed params block in main.nf
+  schema_params: false
 nf_core_version: 4.2.2
 repository_type: pipeline
 template:
