@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated MultiQC to 1.35, whose new Trim Galore section reads the now-published JSON reports and replaces the Cutadapt section [#325](https://github.com/nf-core/cutandrun/pull/325)
 - Trim Galore now writes the raw FastQC reports itself, so the separate FastQC process runs only with `--skip_trimming` [#325](https://github.com/nf-core/cutandrun/pull/325)
 - **Breaking:** A custom `ext.args` for `TRIMGALORE` now also replaces the clip options and `--fastqc_raw`, which writes the pre-trim FastQC reports; see `docs/output.md` [#325](https://github.com/nf-core/cutandrun/pull/325)
+- Trim Galore takes its resources from the nf-core module's `process_medium` label, so it runs `--cores 2` by default (3.2.2: `--cores 4`) [#332](https://github.com/nf-core/cutandrun/pull/332)
 
 ### Fixes
 
