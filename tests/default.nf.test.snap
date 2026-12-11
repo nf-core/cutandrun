@@ -522,10 +522,6 @@
                 "pipeline_info/nf_core_cutandrun_software_mqc_versions.yml"
             ],
             [
-                "h3k27me3_R1_1.fastq.gz_trimming_report.json:md5,de976d2ab871eb063af3773916fa19e5",
-                "h3k27me3_R1_2.fastq.gz_trimming_report.json:md5,38aa5567e0c160490e4c539b0baac000",
-                "igg_ctrl_R1_1.fastq.gz_trimming_report.json:md5,fce414f63622a0c0b9bf56733bfa47f3",
-                "igg_ctrl_R1_2.fastq.gz_trimming_report.json:md5,adf0b36f4fd078f4c9863a57195e1662",
                 "h3k27me3_R1.spikein.bowtie2.log:md5,ec2e4eb604b2f4b4e0fdaee0154d7465",
                 "igg_ctrl_R1.spikein.bowtie2.log:md5,020f89979a5156d509739d524d2d725f",
                 "igg_ctrl_R1.flagstat:md5,145dae8ae9bdb4b2db482a8cf9f982d1",
