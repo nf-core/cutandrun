@@ -157,7 +157,7 @@
                     },
                     "trimgalore": {
                         "branch": "master",
-                        "git_sha": "7c9fc973d3dc48d9bf23b0122a7a3cb6f9317a3b",
+                        "git_sha": "fbd78cb837a4c0aa00fb3b805876d0c8127600d6",
                         "installed_by": ["modules"]
                     },
                     "ucsc/bedclip": {

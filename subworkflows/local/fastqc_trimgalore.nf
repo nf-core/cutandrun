@@ -33,19 +33,10 @@ workflow FASTQC_TRIMGALORE {
         ch_output_reads = TRIMGALORE.out.reads
         trim_log = TRIMGALORE.out.log
         trim_json = TRIMGALORE.out.json
-        // Trim Galore names its pre-trim reports *_raw_fastqc.*
-        def html = TRIMGALORE.out.html.multiMap { meta, files ->
-            raw: [meta, [files].flatten().findAll { f -> f.name.endsWith('_raw_fastqc.html') }]
-            trimmed: [meta, [files].flatten().findAll { f -> !f.name.endsWith('_raw_fastqc.html') }]
-        }
-        def zip = TRIMGALORE.out.zip.multiMap { meta, files ->
-            raw: [meta, [files].flatten().findAll { f -> f.name.endsWith('_raw_fastqc.zip') }]
-            trimmed: [meta, [files].flatten().findAll { f -> !f.name.endsWith('_raw_fastqc.zip') }]
-        }
-        fastqc_html = html.raw.filter { _meta, files -> !files.isEmpty() }
-        fastqc_zip = zip.raw.filter { _meta, files -> !files.isEmpty() }
-        trim_html = html.trimmed.filter { _meta, files -> !files.isEmpty() }
-        trim_zip = zip.trimmed.filter { _meta, files -> !files.isEmpty() }
+        fastqc_html = TRIMGALORE.out.raw_html
+        fastqc_zip = TRIMGALORE.out.raw_zip
+        trim_html = TRIMGALORE.out.html
+        trim_zip = TRIMGALORE.out.zip
     }
 
     emit:
