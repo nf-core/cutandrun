@@ -129,7 +129,8 @@ workflow PIPELINE_COMPLETION {
 
     main:
     summary_params = paramsSummaryMap(workflow, parameters_schema: "nextflow_schema.json")
-    def multiqc_reports = multiqc_report.toList()
+    // The e-mail attachment needs each report as a Path, not a list
+    def multiqc_reports = multiqc_report.flatten().toList()
 
     //
     // Completion email and summary
