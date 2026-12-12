@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed the MultiQC report missing its fragment length distribution and peak reproducibility sections [#328](https://github.com/nf-core/cutandrun/pull/328)
 - Fixed output documentation where sections 5 and 6 of output docs were hidden [#232](https://github.com/nf-core/cutandrun/pull/232)
+- Fixed linear deduplication keeping the lowest-MAPQ read instead of the highest [#296](https://github.com/nf-core/cutandrun/pull/296)
 - Removed `gene_bed = null` and `blacklist = null` defaults from `nextflow.config` so `igenomes.config` values load when `--genome` is set, which changes pipeline results by enabling blacklist filtering and iGenomes `gene_bed` by default [#288](https://github.com/nf-core/cutandrun/pull/288)
 - Standardized bundled blacklists in `assets/blacklists/` to 0-based BED3 (fixing `+1` shifts, mitochondrial bounds, `hg19` extra columns, and `mm39`/`GRCm39` `NT_*`/`NW_*` scaffold names) [#288](https://github.com/nf-core/cutandrun/pull/288)
 - Converted `GRCh37`, `GRCh38`, `GRCm38`, and `GRCm39` blacklists to Ensembl contig names (pairing `GRCh38`/`GRCm38`/`GRCm39-blacklist.bed` with a `chr`-named FASTA silently filters nothing) [#288](https://github.com/nf-core/cutandrun/pull/288)
