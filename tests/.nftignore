@@ -1,6 +1,6 @@
 .DS_Store
 01_prealign/**/*_fastqc.{html,zip}
-01_prealign/trimgalore/*_trimming_report.txt
+01_prealign/trimgalore/*_trimming_report.{txt,json}
 04_reporting/deeptools_heatmaps/*/*.plotHeatmap.mat.tab
 04_reporting/deeptools_heatmaps/*/*.plotHeatmap.pdf
 04_reporting/deeptools_qc/*.plotFingerprint.pdf
